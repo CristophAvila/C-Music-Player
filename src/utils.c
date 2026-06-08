@@ -1,0 +1,149 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+#include "../include/utils.h"
+
+//Limpia la pantalla.
+void limpiarPantalla(){
+    #ifdef _WIN32
+        system("cls"); //si es windows
+    #else
+        system("clear"); //si es macOs
+    #endif
+}
+
+//Muestra el menu principal.
+int mostrarMenuPrincipal(){
+    printf("\n===== SPOTIFY =====\n");
+    printf(" 1. Usuarios\n");
+    printf(" 2. Artistas\n");
+    printf(" 3. Playlists\n");
+    printf(" 4. Salir\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}
+
+// Muestra el menu de usuarios.
+int mostrarMenuUsuarios(){
+    printf("\n===== MENU USUARIOS =====\n");
+
+    printf(" 1. Registrar usuario\n");
+    printf(" 2. Buscar usuario\n");
+    printf(" 3. Modificar usuario\n");
+    printf(" 4. Eliminar usuario\n");
+    printf(" 5. Mostrar usuarios\n");
+
+    printf(" 6. Regresar\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}
+
+//Muestra el menu de artistas.
+int mostrarMenuArtistas(){
+    printf("\n===== MENU ARTISTAS =====\n");
+
+    printf(" 1. Agregar artista\n");
+    printf(" 2. Buscar artista\n");
+    printf(" 3. Mostrar artistas\n");
+    printf(" 4. Gestionar discos\n");
+
+    printf(" 5. Regresar\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}
+
+//Muestra el menu de playlists.
+int mostrarMenuPlaylists(){
+    printf("\n===== MENU PLAYLISTS =====\n");
+
+    printf(" 1. Crear playlist\n");
+    printf(" 2. Agregar cancion\n");
+    printf(" 3. Eliminar cancion\n");
+    printf(" 4. Mostrar playlist\n");
+
+    printf(" 5. Regresar\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}
+
+//Verifica si una fecha tiene un formato valido dd/mm/aaaa.
+int validarFecha(char fecha[]){
+    if(strlen(fecha)!=10){
+        printf("Err. La fecha no tiene el tamano correcto dd/mm/aaaa\n");
+        return 0;
+    }
+    if(fecha[2]!='/' || fecha[5]!='/'){
+        printf("Err. La decha no tiene el formato correcto dd/mm/aaaa\n");
+        return 0;
+    }
+    int i;
+    for(i=0;i<10;i++){
+        if(i==2 || i==5){
+            continue;
+        }
+        if(!isdigit(fecha[i])){
+            printf("Err. La fecha debe estar en digitos\n");
+            return 0;
+        }
+    }
+    return 1;
+}
+
+//Verifica si un correo electronico posee un formato basico valido.
+int validarCorreo(char correo[]){
+    char *arroba = strchr(correo, '@');
+    char *punto = strrchr(correo, '.');
+
+    if(arroba == NULL){
+        return 0;
+    }
+    if(punto == NULL){
+        return 0;
+    }
+    if(arroba > punto){
+        return 0;
+    }
+    return 1;
+}
+
+//Convierte una cadena a mayusculas.
+void convertirMayusculas(char cadena[]){
+    int i;
+    for(i=0;cadena[i]!='\0';i++){
+        cadena[i] = toupper(cadena[i]);
+    }
+}
+
+//Convierte una cadena a minusculas.
+void convertirMinusculas(char cadena[]){
+    int i;
+    for(i=0;cadena[i]!='\0';i++){
+        cadena[i] = tolower(cadena[i]);
+    }
+}

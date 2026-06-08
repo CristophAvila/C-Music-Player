@@ -1,0 +1,31 @@
+#ifndef UTILS_H
+#define UTILS_H
+
+//Limpia la pantalla.
+void limpiarPantalla();
+
+//Muestra el menu principal.
+int mostrarMenuPrincipal();
+
+// Muestra el menu de usuarios.
+int mostrarMenuUsuarios();
+
+//Muestra el menu de artistas.
+int mostrarMenuArtistas();
+
+//Muestra el menu de playlists.
+int mostrarMenuPlaylists();
+
+//Verifica si una fecha tiene un formato valido dd/mm/aaaa.
+int validarFecha(char fecha[]);
+
+//Verifica si un correo electronico posee un formato basico valido.
+int validarCorreo(char correo[]);
+
+//Convierte una cadena a mayusculas.
+void convertirMayusculas(char cadena[]);
+
+//Convierte una cadena a minusculas.
+void convertirMinusculas(char cadena[]);
+
+#endif
