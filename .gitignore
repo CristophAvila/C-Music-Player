@@ -1,0 +1,25 @@
+# Ejecutables
+*.exe
+
+# Objetos compilados
+*.o
+*.obj
+
+# Bibliotecas
+*.a
+*.dll
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Archivos de sesión y configuración de Dev-C++
+*.layout
+*.local
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+
+# Configuración de VS Code (por si alguno lo usa)
+.vscode/
