@@ -28,7 +28,7 @@ void mostrarHistorial(Reproduccion *tope){
     while(tope!=NULL){
         printf("       Cancion: %s\n", tope->cancion->nombre);
         printf("         Fecha: %s\n", tope->fecha);
-        printf("Reproducciones: %s\n\n", tope->cancion->reproduciones);
+        printf("Reproducciones: %s\n\n", tope->cancion->reproducciones);
 
         tope=tope->sig;
     }

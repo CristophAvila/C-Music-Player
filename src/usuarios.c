@@ -1,11 +1,16 @@
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include "../include/usuarios.h"
 #include "../include/utils.h"
+#include "../include/historial.h"
+#include "../include/playlist.h"
+
+
 //Crea un nuevo usuario en memoria dinamica
 Usuario *crearUsuario(char correo[], char nombre[], char pais[], char username[], char password[]){
-    Usuario *nuevo=(Usuario*)malloc(sizeof(Usuario));
+    Usuario *nuevo=malloc(sizeof(Usuario));
     if(nuevo==NULL){
         printf("Err. No hay espacio en memoria\n");
         return NULL;
@@ -23,7 +28,7 @@ Usuario *crearUsuario(char correo[], char nombre[], char pais[], char username[]
     nuevo->plan.valor=0;
     nuevo->plan.validezDias=0;
 
-    nuevo->playlist=NULL;
+    nuevo->playlists=NULL;
     nuevo->historial=NULL;
     nuevo->amigos=NULL;
 
@@ -67,7 +72,7 @@ Usuario *buscarUsuario(Usuario *raiz, char correo[]){
 //Muestra los usuarios del arbol
 void mostrarUsuarios(Usuario *raiz){
     if(raiz==NULL){
-        return nuevo;
+        return;
     }
     mostrarUsuarios(raiz->izq);
 
@@ -89,9 +94,9 @@ void mostrarUsuarios(Usuario *raiz){
 
 //Modifica los datos de un usuario
 void modificarUsuario(Usuario *usuario, int opcion){ //todavia falta hacer aqui
-  do{
+    
     //Se modifica el dato segun la opcion
-        switch(opcion){
+    switch(opcion){
         case 1:{ //Nombre
             char info[100];
             printf("Nombre actual: %s\n", usuario->nombre);
@@ -127,7 +132,7 @@ void modificarUsuario(Usuario *usuario, int opcion){ //todavia falta hacer aqui
             printf("Opcion invalida\n");
             break;
         }
-    }while(opcion!=5);
+    }
 }
 
 //Obtener el menor nodo de un subarbol
@@ -142,7 +147,7 @@ Usuario *obtenerMenor(Usuario *raiz){
 //Elimina un usuario
 Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
     if(raiz==NULL){
-        return nuevo;
+        return NULL;
     }
     //comparo el correo para saber si es menor, mayor o igual al correo en el nodo raiz
     int comparacion=strcmp(correo, raiz->correo); 
@@ -165,8 +170,9 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         if(raiz->izq == NULL){
             Usuario *temp=raiz->der;
 
-            //IMPORTANTE
-            //se debe liberar la memoria de las pilas y colas
+            liberarAmigos(raiz->amigos);
+            liberarHistorial(raiz->historial);
+            liberarPlaylist(raiz->playlists);
             free(raiz);
             return temp;
         }
@@ -174,8 +180,9 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         if(raiz->der==NULL){
             Usuario *temp=raiz->izq;
 
-            //IMPORTANTE
-            //se debe liberar la memoria de las pilas y colas
+            liberarAmigos(raiz->amigos);
+            liberarHistorial(raiz->historial);
+            liberarPlaylist(raiz->playlists);
             free(raiz);
             return temp;
         }
@@ -187,7 +194,7 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         strcpy(raiz->correo, sucesor->correo);
         strcpy(raiz->nombre, sucesor->nombre);
         strcpy(raiz->pais, sucesor->pais);
-        strcpy(raiz->nickname, sucesor->nickname);
+        strcpy(raiz->username, sucesor->username);
         strcpy(raiz->password, sucesor->password);
 
         raiz->premium=sucesor->premium;
@@ -207,8 +214,8 @@ void liberarUsuarios(Usuario *raiz){
     liberarUsuarios(raiz->der);
 
     liberarAmigos(raiz->amigos);
-    // liberar el historial
-    // liberar los playlists
+    liberarHistorial(raiz->historial);
+    liberarPlaylist(raiz->playlists);
 
     free(raiz);
 }

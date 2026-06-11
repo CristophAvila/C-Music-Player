@@ -32,7 +32,7 @@ void agregarCancionPlaylist(Playlist *playlist, Cancion *cancion){
         return;
     }
 
-    nuevo->canciones=cancion;
+    nuevo->cancion=cancion;
     nuevo->sig=NULL;
 
     if(playlist->canciones==NULL){

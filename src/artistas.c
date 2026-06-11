@@ -78,15 +78,78 @@ Disco *crearDisco(char nombre[], char fecha[]){
 
 //Inserta un disco a un artista
 void agregarDiscoArtista(Artista *artista, Disco *nuevo){
-
+    if(artista==NULL || nuevo==NULL){
+        return;
+    }
+    if(artista->listaDiscos==NULL){
+        artista->listaDiscos=nuevo;
+        return;
+    }
+    Disco *actual=artista->listaDiscos;
+    while(actual->sig!=NULL){
+        actual=actual->sig;
+    }
+    actual->sig=nuevo;
 }
 
 //crea una nueva cancion
 Cancion *crearCancion(char nombre[], int duracion, char origen[]){
+    Cancion *nuevo=malloc(ziseof(Cancion));
+    if(nuevo==NULL){
+        printf("Err. No hay memoria disponible\n");
+        return;
+    }
 
+    strcpy(nueva->nombre, nombre);
+    nueva->duracion=duracion;
+    strcpy(nueva->origen, origen);
+    nueva->reproducciones=0;
+    nueva->sig=NULL;
+
+    return nueva;
 }
 
 //Agrega una cancion al disco/album
 void agregarCancion(Disco *disco, Cancion *nueva){
+    if(disco==NULL || nueva==NULL){
+        return;
+    }
 
+    if(disco->listaCanciones==NULL){
+        disco->listaCanciones=nueva;
+        return;
+    }
+
+    Cancion *actual=disco->listaCanciones;
+    while(actual->sig!=NULL){
+        actual=actual->sig;
+    }
+    actual->sig=nueva;
+}
+
+//Libera toda la memoria del ABB de artistas
+void liberarArtistas(Artista *raiz){
+    if(raiz==NULL){
+        return;
+    }
+    liberarArtistas(raiz->izq);
+    liberarArtistas(raiz->der);
+
+    Disco *auxDisco;
+    Cancion *auxCancion;
+
+    while(raiz->listaDiscos!=NULL){
+        //primero liberamos las canciones del disco
+        while(raiz->listaDiscos->listaCanciones!=NULL){
+            auxCancion=raiz->listaDiscos->listaCanciones;
+            raiz->listaDiscos->listaCanciones=raiz->listaDiscos->listaCanciones->sig;
+            free(auxCancion);
+        }
+        
+        //El disco ya no tiene canciones liberamos el disco
+        auxDisco=raiz->listaDiscos;
+        raiz->listaDiscos=raiz->listaDiscos->sig;
+        free(auxDisco);
+    }
+    free(raiz);
 }

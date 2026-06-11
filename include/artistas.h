@@ -73,4 +73,7 @@ Cancion *crearCancion(char nombre[], int duracion, char origen[]);
 //Agrega una cancion al disco/album
 void agregarCancion(Disco *disco, Cancion *nueva);
 
+//Libera toda la memoria del ABB de artistas
+void liberarArtistas(Artista *raiz);
+
 #endif
