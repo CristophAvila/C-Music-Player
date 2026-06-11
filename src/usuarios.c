@@ -113,14 +113,14 @@ void modificarUsuario(Usuario *usuario, int opcion){ //todavia falta hacer aqui
         }
         case 3:{ //Username
             char info[100];
-            printf("Nombre username: %s\n", usuario->username);
+            printf("Username actual: %s\n", usuario->username);
             obtenerInfo("Ingrese el nuevo username: ", info, 50);
             strcpy(usuario->username, info);
             break;
         }
         case 4:{//Password
             char info[100];
-            printf("Nombre password: %s\n", usuario->nombre);
+            printf("Password actual: %s\n", usuario->password);
             obtenerInfo("Ingrese el nuevo password: ", info, 50);
             strcpy(usuario->password, info);
             break;
@@ -160,9 +160,7 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         // Caso 1: sin hijos
         if(raiz->izq==NULL && raiz->der==NULL){
             
-            //IMPORTANTE
-            //se debe liberar la memoria de las pilas y colas
-            free(raiz);
+            liberarUsuarioCompleto(raiz);
             return NULL;
         }
 
@@ -170,20 +168,14 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         if(raiz->izq == NULL){
             Usuario *temp=raiz->der;
 
-            liberarAmigos(raiz->amigos);
-            liberarHistorial(raiz->historial);
-            liberarPlaylist(raiz->playlists);
-            free(raiz);
+            liberarUsuarioCompleto(raiz);
             return temp;
         }
 
         if(raiz->der==NULL){
             Usuario *temp=raiz->izq;
 
-            liberarAmigos(raiz->amigos);
-            liberarHistorial(raiz->historial);
-            liberarPlaylist(raiz->playlists);
-            free(raiz);
+            liberarUsuarioCompleto(raiz);
             return temp;
         }
 
@@ -199,7 +191,7 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
 
         raiz->premium=sucesor->premium;
         raiz->plan=sucesor->plan;
-        raiz->der=eliminarUsuario(raiz->der, sucesor->correo);
+        raiz->der = eliminarUsuario(raiz->der, sucesor->correo);
     }
 
     return raiz;
@@ -213,11 +205,7 @@ void liberarUsuarios(Usuario *raiz){
     liberarUsuarios(raiz->izq);
     liberarUsuarios(raiz->der);
 
-    liberarAmigos(raiz->amigos);
-    liberarHistorial(raiz->historial);
-    liberarPlaylist(raiz->playlists);
-
-    free(raiz);
+    liberarUsuarioCompleto(raiz);
 }
 
 //Liberar memoria para amigos
@@ -229,4 +217,16 @@ void liberarAmigos(Amigo *lista){
 
         free(aux);
     }
+}
+
+//liberar un usuario por completo
+void liberarUsuarioCompleto(Usuario *u){
+    if(u==NULL){
+        return;
+    }
+
+    liberarAmigos(u->amigos);
+    liberarHistorial(u->historial);
+    liberarPlaylist(u->playlists);
+    free(u);
 }
