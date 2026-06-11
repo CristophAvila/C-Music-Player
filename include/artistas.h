@@ -64,8 +64,8 @@ void mostrarArtistas(Artista *raiz);
 //Crea un disco
 Disco *crearDisco(char nombre[], char fecha[]);
 
-//Inserta un disco a la lista
-void agregarDisco(Artista *artista, Disco *nuevo);
+//Inserta un disco a un artista
+void agregarDiscoArtista(Artista *artista, Disco *nuevo);
 
 //crea una nueva cancion
 Cancion *crearCancion(char nombre[], int duracion, char origen[]);

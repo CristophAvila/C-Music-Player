@@ -58,3 +58,35 @@ void mostrarArtistas(Artista *raiz){
     printf("Artista: %s\n", raiz->nombre);
     mostrarArtistas(raiz->der);
 }
+
+//Crea un disco
+Disco *crearDisco(char nombre[], char fecha[]){
+    Disco *nuevo=malloc(sizeof(Disco));
+    if(nuevo==NULL){
+        printf("Err. No hay memoria disponible\n");
+        return;
+    }
+
+    strcpy(nuevo->nombre, nombre);
+    strcpy(nuevo->fecha, fecha);
+
+    nuevo->listaCanciones=NULL;
+    nuevo->sig=NULL;
+
+    return nuevo;
+}
+
+//Inserta un disco a un artista
+void agregarDiscoArtista(Artista *artista, Disco *nuevo){
+
+}
+
+//crea una nueva cancion
+Cancion *crearCancion(char nombre[], int duracion, char origen[]){
+
+}
+
+//Agrega una cancion al disco/album
+void agregarCancion(Disco *disco, Cancion *nueva){
+
+}
