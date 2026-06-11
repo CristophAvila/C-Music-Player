@@ -1,0 +1,12 @@
+Desde la TERMINAL.
+Para ejecutar deber estar en la carpeta src y usar el comando
+
+
+si desear compilar un modulo mas en este caso el main y  utils:
+clang src/main.c src/utils.c -o spotify
+
+si desear ejecutar todo los modulos:
+clang src/*.c -o spotify
+
+Para correr el programa:
+./spotify

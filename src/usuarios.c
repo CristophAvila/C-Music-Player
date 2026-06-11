@@ -1,0 +1,225 @@
+#include <stdlib.h>
+#include <string.h>
+
+#include "../include/usuarios.h"
+#include "../include/utils.h"
+//Crea un nuevo usuario en memoria dinamica
+Usuario *crearUsuario(char correo[], char nombre[], char pais[], char username[], char password[]){
+    Usuario *nuevo=(Usuario*)malloc(sizeof(Usuario));
+    if(nuevo==NULL){
+        printf("Err. No hay espacio en memoria\n");
+        return NULL;
+    }
+
+    //Copio los datos en nuevo
+    strcpy(nuevo->correo, correo);
+    strcpy(nuevo->nombre, nombre);
+    strcpy(nuevo->pais, pais);
+    strcpy(nuevo->username, username);
+    strcpy(nuevo->password, password);
+
+    nuevo->premium=0;
+
+    nuevo->plan.valor=0;
+    nuevo->plan.validezDias=0;
+
+    nuevo->playlist=NULL;
+    nuevo->historial=NULL;
+    nuevo->amigos=NULL;
+
+    nuevo->izq=NULL;
+    nuevo->der=NULL;
+
+    return nuevo;
+}
+
+//Inserta un usuario en el ABB
+Usuario *insertarUsuario(Usuario *raiz, Usuario *nuevo){
+    if(raiz==NULL){ //no existe una raiz 
+        return nuevo;
+    }
+    if(strcmp(nuevo->correo, raiz->correo)<0){
+        raiz->izq=insertarUsuario(raiz->izq, nuevo);
+    }else if(strcmp(nuevo->correo, raiz->correo)>0){
+        raiz->der=insertarUsuario(raiz->der, nuevo);
+    }else{
+        printf("%s: Usuario con este correo ya existe\n", nuevo->correo);
+        free(nuevo);
+    }
+    return raiz;
+}
+
+//Busca un usuario por correo electronico
+Usuario *buscarUsuario(Usuario *raiz, char correo[]){
+    if(raiz==NULL){ //caso base
+        return NULL;
+    }
+    if(strcmp(correo, raiz->correo)==0){
+        return raiz;
+    }
+    if(strcmp(correo, raiz->correo)<0){
+        return buscarUsuario(raiz->izq, correo);
+    }
+
+    return buscarUsuario(raiz->der, correo);
+}
+
+//Muestra los usuarios del arbol
+void mostrarUsuarios(Usuario *raiz){
+    if(raiz==NULL){
+        return nuevo;
+    }
+    mostrarUsuarios(raiz->izq);
+
+    printf("\n--------------------------------------------\n");
+    printf("Correo   : %s\n", raiz->correo);
+    printf("Nombre   : %s\n", raiz->nombre);
+    printf("Pais     : %s\n", raiz->pais);
+    printf("Username : %s\n", raiz->username);
+
+    if(raiz->premium){
+        printf("Plan     : Premium\n");
+    }else{
+        printf("Plan     : Free\n");
+    }
+    printf("\n--------------------------------------------\n");
+
+    mostrarUsuarios(raiz->der);
+}
+
+//Modifica los datos de un usuario
+void modificarUsuario(Usuario *usuario, int opcion){ //todavia falta hacer aqui
+  do{
+    //Se modifica el dato segun la opcion
+        switch(opcion){
+        case 1:{ //Nombre
+            char info[100];
+            printf("Nombre actual: %s\n", usuario->nombre);
+            obtenerInfo("Ingrese el nuevo nombre: ", info, 100);
+            strcpy(usuario->nombre, info);
+            break;
+        }
+        case 2:{ //Pais
+            char info[100];
+            printf("Pais actual: %s\n", usuario->pais);
+            obtenerInfo("Ingrese el nuevo pais: ", info, 50);
+            strcpy(usuario->pais, info);
+            break;
+        }
+        case 3:{ //Username
+            char info[100];
+            printf("Nombre username: %s\n", usuario->username);
+            obtenerInfo("Ingrese el nuevo username: ", info, 50);
+            strcpy(usuario->username, info);
+            break;
+        }
+        case 4:{//Password
+            char info[100];
+            printf("Nombre password: %s\n", usuario->nombre);
+            obtenerInfo("Ingrese el nuevo password: ", info, 50);
+            strcpy(usuario->password, info);
+            break;
+        }
+        case 5:{ //Regresa
+            break;
+        }
+        default:{
+            printf("Opcion invalida\n");
+            break;
+        }
+    }while(opcion!=5);
+}
+
+//Obtener el menor nodo de un subarbol
+Usuario *obtenerMenor(Usuario *raiz){
+    while(raiz!=NULL && raiz->izq!=NULL){
+        raiz=raiz->izq;
+    }
+
+    return raiz;
+}
+
+//Elimina un usuario
+Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
+    if(raiz==NULL){
+        return nuevo;
+    }
+    //comparo el correo para saber si es menor, mayor o igual al correo en el nodo raiz
+    int comparacion=strcmp(correo, raiz->correo); 
+
+    if(comparacion<0){
+        raiz->izq=eliminarUsuario(raiz->izq, correo);
+    }else if(comparacion>0){
+        raiz->der=eliminarUsuario(raiz->der, correo);
+    }else{
+        // Caso 1: sin hijos
+        if(raiz->izq==NULL && raiz->der==NULL){
+            
+            //IMPORTANTE
+            //se debe liberar la memoria de las pilas y colas
+            free(raiz);
+            return NULL;
+        }
+
+        // Caso 2: un hijo 
+        if(raiz->izq == NULL){
+            Usuario *temp=raiz->der;
+
+            //IMPORTANTE
+            //se debe liberar la memoria de las pilas y colas
+            free(raiz);
+            return temp;
+        }
+
+        if(raiz->der==NULL){
+            Usuario *temp=raiz->izq;
+
+            //IMPORTANTE
+            //se debe liberar la memoria de las pilas y colas
+            free(raiz);
+            return temp;
+        }
+
+        // Caso 3: dos hijos
+
+        Usuario *sucesor=obtenerMenor(raiz->der);
+
+        strcpy(raiz->correo, sucesor->correo);
+        strcpy(raiz->nombre, sucesor->nombre);
+        strcpy(raiz->pais, sucesor->pais);
+        strcpy(raiz->nickname, sucesor->nickname);
+        strcpy(raiz->password, sucesor->password);
+
+        raiz->premium=sucesor->premium;
+        raiz->plan=sucesor->plan;
+        raiz->der=eliminarUsuario(raiz->der, sucesor->correo);
+    }
+
+    return raiz;
+}
+//Liberar memoria para todos los usuarios
+void liberarUsuarios(Usuario *raiz){
+    if(raiz == NULL){
+        return;
+    }
+
+    liberarUsuarios(raiz->izq);
+    liberarUsuarios(raiz->der);
+
+    liberarAmigos(raiz->amigos);
+    // liberar el historial
+    // liberar los playlists
+
+    free(raiz);
+}
+
+//Liberar memoria para amigos
+void liberarAmigos(Amigo *lista){
+    Amigo *aux;
+    while(lista!=NULL){
+        aux = lista;
+        lista = lista->sig;
+
+        free(aux);
+    }
+}

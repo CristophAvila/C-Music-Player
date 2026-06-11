@@ -1,0 +1,45 @@
+#include <stdio.h> 
+#include <stdlib.h>
+#include <string.h>
+
+#include "../include/historial.h"
+
+//Inserta una reproduccion en la pila
+void pushHistorial(Reproduccion **tope, Cancion *cancion, char fecha[]){
+    Reproduccion *nuevo=malloc(sizeof(Reproduccion));
+    if(nuevo==NULL){
+        printf("Err. No hay memoria disponible\n");
+        return;
+    }
+
+    strcpy(nuevo->fecha, fecha);
+    nuevo->cancion=cancion;
+    nuevo->sig=*tope;
+    *tope=nuevo;
+}
+
+//Muestra el historial desde la reproduccion mas reciente
+void mostrarHistorial(Reproduccion *tope){
+    if(tope==NULL){
+        printf("Historial vacio\n");
+        return;
+    }
+
+    while(tope!=NULL){
+        printf("       Cancion: %s\n", tope->cancion->nombre);
+        printf("         Fecha: %s\n", tope->fecha);
+        printf("Reproducciones: %s\n\n", tope->cancion->reproduciones);
+
+        tope=tope->sig;
+    }
+}
+
+//liberar las reproduciones
+void liberarHistorial(Reproduccion *tope){
+    Reproduccion *aux;
+    while(tope!=NULL){
+        aux=tope;
+        tope=tope->sig;
+        free(aux);
+    }
+}
