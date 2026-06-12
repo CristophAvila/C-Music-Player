@@ -9,12 +9,12 @@ Artista *crearArtista(char nombre[]){
     Artista *nuevo=malloc(sizeof(Artista));
     if(nuevo==NULL){
         printf("Err. No hay memoria disponible\n");
-        return;
+        return NULL;
     }
     strcpy(nuevo->nombre, nombre);
 
-    nuevo->ListaDiscos=NULL;
-    nuevo->sig=NULL;
+    nuevo->listaDiscos=NULL;
+    nuevo->izq=NULL;
     nuevo->der=NULL;
 
     return nuevo;
@@ -29,6 +29,8 @@ Artista *insertarArtista(Artista *raiz, char nombre[]){
         raiz->izq=insertarArtista(raiz->izq, nombre);
     }else if(strcmp(nombre, raiz->nombre)>0){
         raiz->der=insertarArtista(raiz->der, nombre);
+    }else{
+        printf("El artista ya existe\n");
     }
     return raiz;
 }
@@ -38,7 +40,7 @@ Artista *buscarArtista(Artista *raiz, char nombre[]){
     if(raiz==NULL){
         return NULL;
     }
-    int comparacion=strcmp(nombre, nombre->raiz);
+    int comparacion=strcmp(nombre, raiz->nombre);
     if(comparacion==0){
         return raiz;
     }
@@ -64,7 +66,7 @@ Disco *crearDisco(char nombre[], char fecha[]){
     Disco *nuevo=malloc(sizeof(Disco));
     if(nuevo==NULL){
         printf("Err. No hay memoria disponible\n");
-        return;
+        return NULL;
     }
 
     strcpy(nuevo->nombre, nombre);
@@ -94,19 +96,19 @@ void agregarDiscoArtista(Artista *artista, Disco *nuevo){
 
 //crea una nueva cancion
 Cancion *crearCancion(char nombre[], int duracion, char origen[]){
-    Cancion *nuevo=malloc(ziseof(Cancion));
+    Cancion *nuevo=malloc(sizeof(Cancion));
     if(nuevo==NULL){
         printf("Err. No hay memoria disponible\n");
-        return;
+        return NULL;
     }
 
-    strcpy(nueva->nombre, nombre);
-    nueva->duracion=duracion;
-    strcpy(nueva->origen, origen);
-    nueva->reproducciones=0;
-    nueva->sig=NULL;
+    strcpy(nuevo->nombre, nombre);
+    nuevo->duracion=duracion;
+    strcpy(nuevo->origen, origen);
+    nuevo->reproducciones=0;
+    nuevo->sig=NULL;
 
-    return nueva;
+    return nuevo;
 }
 
 //Agrega una cancion al disco/album

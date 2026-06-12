@@ -4,7 +4,7 @@
 #include "include/usuarios.h"
 
 int main(){
-    Usuario *raiz = NULL;
+    Usuario *raiz=NULL;
     int opcion;
     int submenu;
 
@@ -17,8 +17,13 @@ int main(){
                     switch(submenu){
                         case 1:{ //Registrar usuario
                             //despues tenemos que validar los datos
+                            int valido=0;
                             char correo[100];
-                            obtenerInfo("Ingrese el correo: ", correo, 100);
+                            while(valido==0){
+                                obtenerInfo("Ingrese el correo: ", correo, 100);
+                                valido=validarCorreo(correo);
+                            }
+                            
                             char nombre[100];
                             obtenerInfo("Ingrese el nombre: ", nombre, 100);
                             char pais[50];
@@ -27,26 +32,74 @@ int main(){
                             obtenerInfo("Ingrese el username: ", username, 50);
                             char password[50];
                             obtenerInfo("Ingrese el password: ", password, 50);
-                            crearUsuario(correo, nombre, pais, username, password);
-                            insertarUsuario(raiz, nuevo);
+
+                            if(buscarUsuario(raiz, correo)!=NULL){
+                                printf("Err. Existe un usuario con ese correo\n");
+                            }else{
+                                Usuario *nuevo=crearUsuario(correo, nombre, pais, username, password);
+                                if(nuevo!=NULL){
+                                    raiz=insertarUsuario(raiz, nuevo);
+                                }
+                            }
                             break;
                         };
                         case 2:{ //Buscar usuario
-                            buscarUsuario(raiz,correo);
+                            int valido=0;
+                            char correo[100];
+                            printf("---------------- BUSCAR USUARIO ----------------\n");
+                            while(valido==0){
+                                obtenerInfo("Ingrese el correo: ", correo, 100);
+                                valido=validarCorreo(correo);
+                            }
+
+                            Usuario *usuario=buscarUsuario(raiz, correo);
+
+                            if(usuario!=NULL){
+                                printf("Usuario encontrado\n");
+                            }else{
+                                printf("Usuario no encontrado\n");
+                            }
                             break;
                         };
                         case 3:{ //Modificar usuario
-                            int opcion=mostrarOpcionesModificar();
-                            modificarUsuario(usuario, opcion);
-                            printf("Submenu= %d\n", submenu);
+                            int valido=0;
+                            char correo[100];
+                            printf("---------------- MODIFICAR USUARIO ----------------\n");
+                            while(valido==0){
+                                obtenerInfo("Ingrese el correo: ", correo, 100);
+                                valido=validarCorreo(correo);
+                            }
+
+                            Usuario *usuario=buscarUsuario(raiz, correo);
+                
+                            if(usuario!=NULL){
+                                int opcionModificar=mostrarOpcionesModificar();
+                                modificarUsuario(usuario, opcionModificar);
+                            }else{
+                                printf("Usuario no encontrado\n");
+                            }
                             break;
                         };
                         case 4:{ //Eliminar usuario
-                            eliminarUsuario(raiz, correo);
-                            printf("Submenu= %d\n", submenu);
+                            int valido=0;
+                            char correo[100];
+                            printf("---------------- ELIMINAR USUARIO ----------------\n");
+                            while(valido==0){
+                                obtenerInfo("Ingrese el correo: ", correo, 100);
+                                valido=validarCorreo(correo);
+                            }
+                            
+                            Usuario *usuario=buscarUsuario(raiz, correo);
+                            if(usuario!=NULL){ //existe el usuario a eliminar
+                                raiz=eliminarUsuario(raiz, correo);
+                                printf("Usuario eliminado correctamente\n");
+                            }else{
+                                printf("Usuario no encontrado\n");
+                            }
                             break;
                         };
                         case 5:{ //Mostrar usuarios
+                            printf("---------------- MOSTRAR USUSARIOS ----------------\n");
                             mostrarUsuarios(raiz);
                             break;
                         };
@@ -132,6 +185,6 @@ int main(){
         }
 
     }while(opcion!=4);
-
+    liberarUsuarios(raiz);
     return 0;
 }

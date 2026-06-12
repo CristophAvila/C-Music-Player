@@ -141,12 +141,15 @@ int validarCorreo(char correo[]){
     char *punto = strrchr(correo, '.');
 
     if(arroba == NULL){
+        printf("Err. Correo no valido\n");
         return 0;
     }
     if(punto == NULL){
+        printf("Err. Correo no valido\n");
         return 0;
     }
     if(arroba > punto){
+        printf("Err. Correo no valido\n");
         return 0;
     }
     return 1;
