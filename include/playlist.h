@@ -8,21 +8,14 @@ typedef struct Playlist Playlist;
 
 //Nodo de canciones dentro de un playlist
 struct NodoPlaylist{
-
-    // Cancion almacenada
-    Cancion *cancion;
-
+    Cancion *cancion; // Cancion almacenada
     NodoPlaylist *sig;
 };
 
 //Playlist personal de un usuario
 struct Playlist{
-
-    char nombre[100];
-
-    // Lista de canciones
-    NodoPlaylist *canciones;
-
+    char nombre[100]; //Nombre de la playlist
+    NodoPlaylist *canciones; // Lista de canciones
     Playlist *sig;
 };
 

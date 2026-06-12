@@ -7,44 +7,26 @@ typedef struct Artista Artista;
 
 //Nodo de la lista de canciones
 struct Cancion{
-
-    // Nombre de la cancion
-    char nombre[100];
-
-    // Duracion en segundos
-    int duracion;
-
-    // MP3, URL, etc.
-    char origen[200];
-
-    // Cantidad de reproducciones
-    int reproducciones;
-
+    char nombre[100]; // Nombre de la cancion
+    int duracion; // Duracion en segundos
+    char origen[200]; // MP3, URL, etc.
+    int reproducciones; // Cantidad de reproducciones
     Cancion *sig;
 };
 
 //Nodo de la lista de discos/albums
 struct Disco{
 
-    char nombre[100];
-
-    // Fecha de lanzamiento
-    char fecha[20];
-
-    // Lista de canciones
-    Cancion *listaCanciones;
-
+    char nombre[100]; //Nombre del disco
+    char fecha[20]; // Fecha de lanzamiento
+    Cancion *listaCanciones; // Lista de canciones
     Disco *sig;
 };
 
 //Nodo del ABB de artistas
 struct Artista{
-
-    char nombre[100];
-
-    // Lista de discos
-    Disco *listaDiscos;
-
+    char nombre[100]; //nombre del artista
+    Disco *listaDiscos; // Lista de discos
     Artista *izq;
     Artista *der;
 };

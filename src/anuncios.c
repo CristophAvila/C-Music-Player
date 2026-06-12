@@ -1,24 +1,75 @@
 #include <stdio.h> 
 #include <stdlib.h>
+#include <string.h>
 
 #include "../include/anuncios.h"
 
 //Inserta un anuncio en la cola
 void encolarAnuncio(ColaAnuncios *cola, char contenido[], char anunciante[]){
+    Anuncio *nuevo=malloc(sizeof(Anuncio));
+    if(nuevo==NULL){
+        printf("Err. No hay memoria disponible\n");
+        return;
+    }
 
+    strcpy(nuevo->contenido, contenido);
+    strcpy(nuevo->anunciante, anunciante);
+    nuevo->sig=NULL;
+
+    if(cola->frente==NULL){
+        cola->frente=nuevo;
+        cola->final=nuevo;
+    }else{
+        cola->final->sig=nuevo;
+        cola->final=nuevo;
+    }
 }
 
 //Elimina el anuncio del frente
 void desencolarAnuncio(ColaAnuncios *cola){
+    if(cola->frente==NULL){
+        printf("No hay anuncios que eliminar\n");
+        return;
+    }   
+    Anuncio *aux=cola->frente;
+    cola->frente=cola->frente->sig;
+    
+    if(cola->frente==NULL){
+        cola->final=NULL;
+    }
 
+    free(aux);
 }
 
 //Muestra todos los anuncios
 void mostrarAnuncios(ColaAnuncios *cola){
-
+    if(cola->frente==NULL){
+        printf("No hay anuncios que mostrar\n");
+        return;
+    }
+    Anuncio *aux=cola->frente;
+    while(aux!=NULL){
+        printf("\n--------------------------------------\n");
+        printf("Anunciante: %s\n", aux->anunciante);
+        printf("Contenido : %s\n", aux->contenido);
+        
+        aux=aux->sig;
+    }
 }
 
 //liberar todo los anuncios de la cola
 void liberarAnuncios(ColaAnuncios *cola){
-    
+    Anuncio *aux;
+    while(cola->frente!=NULL){
+        aux=cola->frente;
+        cola->frente=cola->frente->sig;
+        free(aux);
+    }
+    cola->final=NULL;
+}
+
+//Inicializar la cola de anuncios en vacio
+void inicializarCola(ColaAnuncios *cola){
+    cola->frente=NULL;
+    cola->final=NULL;
 }

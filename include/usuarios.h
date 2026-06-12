@@ -11,13 +11,13 @@ typedef struct Premium Premium;
 
 //Informacion del plan premium
 struct Premium{
-    float valor;
-    int validezDias;
+    float valor; //costo de mensualidad
+    int validezDias; //dias de validez
 };
 
 //Nodo de la lista de amigos
 struct Amigo{
-    Usuario *usuario;
+    Usuario *usuario; 
     Amigo *sig;
 };
 
@@ -31,19 +31,13 @@ struct Usuario{
     char username[50];
     char password[50];
 
-    // 0 = Free: 1 = Premium
-    int premium;
-
+    
+    int premium; // 0 = Free: 1 = Premium
     Premium plan;
 
-    // Lista de playlists del usuario
-    Playlist *playlists;
-
-    // Historial de reproducciones (pila)
-    Reproduccion *historial;
-
-    // Lista de amigos
-    Amigo *amigos;
+    Playlist *playlists; // Lista de playlists del usuario
+    Reproduccion *historial; // Historial de reproducciones (pila)
+    Amigo *amigos; // Lista de amigos
 
     // Hijos del ABB
     Usuario *izq;

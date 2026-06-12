@@ -7,13 +7,8 @@ typedef struct Reproduccion Reproduccion;
 
 //Nodo de la pila de reproducciones
 struct Reproduccion{
-
-    // Fecha de reproduccion
-    char fecha[20];
-
-    // Cancion reproducida
-    Cancion *cancion;
-
+    char fecha[20]; // Fecha de reproduccion
+    Cancion *cancion; // Cancion reproducida
     Reproduccion *sig;
 };
 
