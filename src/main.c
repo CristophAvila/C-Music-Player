@@ -13,7 +13,7 @@ int main(){
     do{
         opcion=mostrarMenuPrincipal();
         switch(opcion){
-            case 1: //Usuarios
+            case 1:{ //Usuarios
                 do{
                     submenu=mostrarMenuUsuarios();
                     switch(submenu){
@@ -168,8 +168,8 @@ int main(){
                     }
                 }while(submenu!=6);
                 break;
-
-            case 2: //Artistas
+            };
+            case 2:{ //Artistas
                 do{
                     submenu=mostrarMenuArtistas();
                     switch(submenu){
@@ -199,8 +199,8 @@ int main(){
                     }
                 }while(submenu!=5);
                 break;
-
-            case 3: //Playlist
+            }
+            case 3:{ //Playlist
                 do{
                     submenu=mostrarMenuPlaylists();
                     switch(submenu){
@@ -230,13 +230,15 @@ int main(){
                     }
                 }while(submenu!=5);
                 break;
-
-            case 4: //Salir
+            };
+            case 4:{ //Salir
                 printf("\nGracias por usar Spotify.\n");
                 break;
-
-            default:
+            };
+            default:{
                 printf("\nOpcion invalida\n");
+                break;
+            };
         }
 
     }while(opcion!=4);
