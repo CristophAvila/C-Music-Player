@@ -62,13 +62,13 @@ void modificarUsuario(Usuario *usuario, int opcion);
 //Obtener el menor nodo de un subarbol
 Usuario *obtenerMenor(Usuario *raiz);
 
+//Liberar memoria para amigos
+void liberarAmigos(Amigo *lista);
+
 //Elimina un usuario
 Usuario *eliminarUsuario(Usuario *raiz, char correo[]);
 
 //Liberar memoria para todos los usuarios
 void liberarUsuarios(Usuario *raiz);
-
-//Liberar memoria para amigos
-void liberarAmigos(Amigo *lista);
 
 #endif

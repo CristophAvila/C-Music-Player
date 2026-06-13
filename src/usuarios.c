@@ -144,6 +144,18 @@ Usuario *obtenerMenor(Usuario *raiz){
     return raiz;
 }
 
+//liberar un usuario por completo
+void liberarUsuarioCompleto(Usuario *u){
+    if(u==NULL){
+        return;
+    }
+
+    liberarAmigos(u->amigos);
+    liberarHistorial(u->historial);
+    liberarPlaylist(u->playlists);
+    free(u);
+}
+
 //Elimina un usuario
 Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
     if(raiz==NULL){
@@ -217,16 +229,4 @@ void liberarAmigos(Amigo *lista){
 
         free(aux);
     }
-}
-
-//liberar un usuario por completo
-void liberarUsuarioCompleto(Usuario *u){
-    if(u==NULL){
-        return;
-    }
-
-    liberarAmigos(u->amigos);
-    liberarHistorial(u->historial);
-    liberarPlaylist(u->playlists);
-    free(u);
 }

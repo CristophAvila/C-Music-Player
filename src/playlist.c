@@ -9,7 +9,7 @@ Playlist *crearPlaylist(char nombre[]){
     Playlist *nuevo=malloc(sizeof(Playlist));
     if(nuevo==NULL){
         printf("Err. No hay memoria disponible\n");
-        return;
+        return NULL;
     }
 
     strcpy(nuevo->nombre, nombre);
@@ -61,7 +61,7 @@ void mostrarPlaylist(Playlist *playlist){
     printf("\n--------------- %s ---------------\n", playlist->nombre);
     while(actual!=NULL){
         printf("Cancion: %s\n", actual->cancion->nombre);
-        printf("Duracion: %s\n\n", actual->cancion->duracion);
+        printf("Duracion: %d\n\n", actual->cancion->duracion);
         actual=actual->sig;
     }
 }

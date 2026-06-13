@@ -1,7 +1,8 @@
 #include <stdio.h>
 
-#include "include/utils.h"
-#include "include/usuarios.h"
+#include "../include/utils.h"
+#include "../include/usuarios.h"
+#include "../include/artistas.h"
 
 int main(){
     Usuario *raiz=NULL;
@@ -55,7 +56,10 @@ int main(){
                             Usuario *usuario=buscarUsuario(raiz, correo);
 
                             if(usuario!=NULL){
-                                printf("Usuario encontrado\n");
+                                printf("Correo   : %s\n", usuario->correo);
+                                printf("Nombre   : %s\n", usuario->nombre);
+                                printf("Pais     : %s\n", usuario->pais);
+                                printf("Username : %s\n", usuario->username);
                             }else{
                                 printf("Usuario no encontrado\n");
                             }
@@ -99,7 +103,7 @@ int main(){
                             break;
                         };
                         case 5:{ //Mostrar usuarios
-                            printf("---------------- MOSTRAR USUSARIOS ----------------\n");
+                            printf("---------------- MOSTRAR USUARIOS ----------------\n");
                             mostrarUsuarios(raiz);
                             break;
                         };
@@ -186,5 +190,6 @@ int main(){
 
     }while(opcion!=4);
     liberarUsuarios(raiz);
+    //liberarArtistas(raizArtistas);
     return 0;
 }
