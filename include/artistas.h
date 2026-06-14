@@ -49,11 +49,17 @@ Disco *crearDisco(char nombre[], char fecha[]);
 //Inserta un disco a un artista
 void agregarDiscoArtista(Artista *artista, Disco *nuevo);
 
+//Busca un disco dentro de un artista
+Disco *buscarDisco(Artista *artista, char nombre[]);
+
 //crea una nueva cancion
 Cancion *crearCancion(char nombre[], int duracion, char origen[]);
 
 //Agrega una cancion al disco/album
 void agregarCancion(Disco *disco, Cancion *nueva);
+
+//Busca un cancion
+Cancion *buscarCancion(Disco *disco, char nombre[]);
 
 //Libera toda la memoria del ABB de artistas
 void liberarArtistas(Artista *raiz);

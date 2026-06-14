@@ -47,6 +47,30 @@ void agregarCancionPlaylist(Playlist *playlist, Cancion *cancion){
     actual->sig=nuevo;
 }
 
+//Eliminar cancion del playlist
+void eliminarCancionPlaylist(Playlist *playlist, char nombre[]){
+    if(playlist==NULL){
+        return;
+    }
+    NodoPlaylist *actual=playlist->canciones;
+    NodoPlaylist *anterior=NULL;
+
+    while(actual!=NULL){
+        if(strcmp(actual->cancion->nombre, nombre)==0){
+            //primer nodo
+            if(anterior==NULL){
+                playlist->canciones=actual->sig;
+            }else{
+                anterior->sig=actual->sig;
+            }
+            free(actual);
+        }
+        anterior=actual;
+        actual=actual->sig;
+    }
+    printf("Cancion no encontrada en la playlist\n");
+}
+
 //Muestra todas las canciones
 void mostrarPlaylist(Playlist *playlist){
     if(playlist==NULL){
@@ -64,6 +88,32 @@ void mostrarPlaylist(Playlist *playlist){
         printf("Duracion: %d\n\n", actual->cancion->duracion);
         actual=actual->sig;
     }
+}
+
+//Busca si una cancion ya existe en el playlist
+int existeCancionPlaylist(Playlist *playlist, Cancion *cancion){
+    if(playlist==NULL){
+        return 0; //si el playlist esta vacio
+    }
+    NodoPlaylist *actual=playlist->canciones;
+    while(actual!=NULL){
+        if(actual->cancion==cancion){
+            return 1; //si encuentra la cancion
+        }
+        actual = actual->sig;
+    }
+    return 0; //si no se encuentra la cancion
+}
+
+//Busca un playlist
+Playlist *buscarPlaylist(Playlist *lista, char nombre[]){
+    while(lista!=NULL){
+        if(strcmp(lista->nombre, nombre)==0){
+            return lista;
+        }
+        lista=lista->sig;
+    }
+    return NULL;
 }
 
 //liberar toda la playlist de un usuario

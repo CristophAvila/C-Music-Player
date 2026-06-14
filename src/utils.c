@@ -72,6 +72,24 @@ int mostrarMenuArtistas(){
     return i;
 }
 
+//Muestra el menu de gestionar disco
+int mostrarMenuGestionarDisco(){
+    printf("\n----------| GESTIONAR DISCO |----------\n");
+
+    printf(" 1. Agregar disco\n");
+    printf(" 2. Agregar cancion\n");
+
+    printf(" 3. Regresar\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}
+
 //Muestra el menu de playlists.
 int mostrarMenuPlaylists(){
     printf("\n----------| MENU PLAYLISTS |----------\n");

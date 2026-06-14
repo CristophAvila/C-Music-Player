@@ -25,8 +25,17 @@ Playlist *crearPlaylist(char nombre[]);
 //Agrega una cancion al playlist
 void agregarCancionPlaylist(Playlist *playlist, Cancion *cancion);
 
+//Eliminar cancion del playlist
+void eliminarCancionPlaylist(Playlist *playlist, char nombre[]);
+
 //Muestra todas las canciones
 void mostrarPlaylist(Playlist *playlist);
+
+//Busca si una cancion ya existe en el playlist
+int existeCancionPlaylist(Playlist *playlist, Cancion *cancion);
+
+//Busca un playlist
+Playlist *buscarPlaylist(Playlist *lista, char nombre[]);
 
 //liberar toda la playlist de un usuario
 void liberarPlaylist(Playlist *lista);

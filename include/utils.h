@@ -13,6 +13,9 @@ int mostrarMenuUsuarios();
 //Muestra el menu de artistas.
 int mostrarMenuArtistas();
 
+//Muestra el menu de gestionar disco
+int mostrarMenuGestionarDisco();
+
 //Muestra el menu de playlists.
 int mostrarMenuPlaylists();
 

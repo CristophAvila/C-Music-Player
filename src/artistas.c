@@ -23,6 +23,7 @@ Artista *crearArtista(char nombre[]){
 //Inserta un artista en el ABB
 Artista *insertarArtista(Artista *raiz, char nombre[]){
     if(raiz==NULL){
+        printf("creando artista\n");
         return crearArtista(nombre);
     }
     if(strcmp(nombre, raiz->nombre)<0){
@@ -94,6 +95,21 @@ void agregarDiscoArtista(Artista *artista, Disco *nuevo){
     actual->sig=nuevo;
 }
 
+//Busca un disco dentro de un artista
+Disco *buscarDisco(Artista *artista, char nombre[]){
+    if(artista==NULL){
+        return NULL;
+    }
+    Disco *aux=artista->listaDiscos;
+    while(aux!=NULL){
+        if(strcmp(aux->nombre, nombre)==0){
+            return aux;
+        }
+        aux = aux->sig;
+    }
+    return NULL;
+}
+
 //crea una nueva cancion
 Cancion *crearCancion(char nombre[], int duracion, char origen[]){
     Cancion *nuevo=malloc(sizeof(Cancion));
@@ -127,6 +143,18 @@ void agregarCancion(Disco *disco, Cancion *nueva){
         actual=actual->sig;
     }
     actual->sig=nueva;
+}
+
+//Busca un cancion
+Cancion *buscarCancion(Disco *disco, char nombre[]){
+    Cancion *aux=disco->listaCanciones;
+    while(aux!=NULL){
+        if(strcmp(aux->nombre, nombre)==0){
+            return aux;
+        }
+        aux=aux->sig;
+    }
+    return NULL;
 }
 
 //Libera toda la memoria del ABB de artistas
