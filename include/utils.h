@@ -37,4 +37,10 @@ void convertirMinusculas(char cadena[]);
 //obtener informacion del usuario
 void obtenerInfo(char mensaje[], char info[], int tamano);
 
+//Valida si es administrador
+int validarAdmin(char adminUsername[], char adminPascode[], char username[100], char password[50]);
+
+//Muestra el menu principal para el usuario.
+int mostrarMenuPrincipalUsuario();
+
 #endif

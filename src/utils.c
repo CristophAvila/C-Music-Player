@@ -16,11 +16,12 @@ void limpiarPantalla(){
 
 //Muestra el menu principal.
 int mostrarMenuPrincipal(){
-    printf("\n----------| SPOTIFY |----------\n");
+    printf("\n----------| SPOTIFY ADMINISTRADOR |----------\n");
     printf(" 1. Usuarios\n");
     printf(" 2. Artistas\n");
     printf(" 3. Playlists\n");
-    printf(" 4. Salir\n");
+    printf(" 4. Reproducir\n");
+    printf(" 5. Salir\n");
 
     printf("\n\nSeleccione una opcion: ");
     int i;
@@ -204,3 +205,41 @@ void obtenerInfo(char mensaje[], char info[], int tamano){
     }
     
 }
+
+//Valida si es administrador
+int validarAdmin(char adminUsername[], char adminPascode[], char username[100], char password[50]){
+    printf("\n----------| LOGGIN |----------\n");
+    obtenerInfo("Correo Electronico: ", username, 100);
+
+    int validarAdmin=0;
+    if(strcmp(adminUsername, username)==0){
+        obtenerInfo("Password: ", password, 50);
+        if(strcmp(adminPascode, password)==0){
+            validarAdmin=1;
+        }
+    }
+    return validarAdmin;
+}
+
+
+//Muestra el menu principal para el usuario.
+int mostrarMenuPrincipalUsuario(){
+    printf("\n----------| SPOTIFY |----------\n");
+    printf(" 1. Modificar Perfil\n"); //modifico perfil
+    printf(" 2. Eliminar Perfil\n"); //eliminar cuenta
+
+    printf(" 3. Buscar Usuario\n"); //para agreagar como amigo
+    printf(" 4. Playlist\n"); 
+    printf(" 5. Reproducir\n");
+    printf(" 6. Reportes\n");
+    printf(" 7. Log Out\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}
+

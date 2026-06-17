@@ -40,4 +40,10 @@ Playlist *buscarPlaylist(Playlist *lista, char nombre[]);
 //liberar toda la playlist de un usuario
 void liberarPlaylist(Playlist *lista);
 
+//Buscar el nodo anterior al que se esta reproduciendo
+NodoPlaylist *buscarAnterior(Playlist *playlist, NodoPlaylist *actual);
+
+//Reproducir playlisy
+void reproducirPlaylist(Playlist *playlist);
+
 #endif

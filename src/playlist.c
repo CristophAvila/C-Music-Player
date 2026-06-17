@@ -64,6 +64,8 @@ void eliminarCancionPlaylist(Playlist *playlist, char nombre[]){
                 anterior->sig=actual->sig;
             }
             free(actual);
+            printf("Cancion eliminada\n");
+            return;
         }
         anterior=actual;
         actual=actual->sig;
@@ -133,4 +135,81 @@ void liberarPlaylist(Playlist *lista){
         lista=lista->sig;
         free(auxPlaylist);
     }
+}
+
+//Buscar el nodo anterior al que se esta reproduciendo
+NodoPlaylist *buscarAnterior(Playlist *playlist, NodoPlaylist *actual){
+    if(playlist==NULL || actual==NULL){
+        return NULL;
+    }
+    NodoPlaylist *aux=playlist->canciones;
+    if(aux==actual){
+        return NULL;
+    }
+    while(aux!=NULL){
+        if(aux->sig==actual){
+            return aux;
+        }
+        aux=aux->sig;
+    }
+    return NULL;
+}
+
+//Reproducir playlisy
+void reproducirPlaylist(Playlist *playlist){
+    if(playlist==NULL){
+        return;
+    }
+
+    if(playlist->canciones==NULL){
+        printf("La playlist esta vacia\n");
+        return;
+    }
+
+    NodoPlaylist *actual=playlist->canciones;
+
+    int opcionReproducir;
+    do{
+        printf("\nReproduciendo: %s\n",
+            actual->cancion->nombre);
+
+        printf("1. Siguiente\n");
+        printf("2. Anterior\n");
+        printf("3. Mostrar actual\n");
+        printf("4. Salir\n");
+        
+        printf("Opcion: ");
+        while(scanf("%d",&opcionReproducir)!=1){
+            getchar();
+        }
+        getchar();
+
+        switch(opcionReproducir){
+            case 1:{
+                if(actual->sig!=NULL){
+                    actual=actual->sig;
+                }else{
+                    printf("Ultima cancion\n");
+                }
+                break;
+            }
+            case 2:{
+                NodoPlaylist *anterior=buscarAnterior(playlist, actual);
+                if(anterior!=NULL){
+                    actual=anterior;
+                }else{
+                    printf("Primera cancion\n");
+                }
+                break;
+            }
+            case 3:{
+                printf("Cancion actual: %s\n", actual->cancion->nombre);
+                break;
+            }
+            default:{
+                printf("Opcion invalida\n");
+                break;
+            }
+        }
+    }while(opcionReproducir!=4);
 }

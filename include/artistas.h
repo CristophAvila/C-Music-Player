@@ -64,4 +64,7 @@ Cancion *buscarCancion(Disco *disco, char nombre[]);
 //Libera toda la memoria del ABB de artistas
 void liberarArtistas(Artista *raiz);
 
+//Reproducir cancion
+void reproducirCancion(Cancion *cancion);
+
 #endif

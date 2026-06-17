@@ -183,3 +183,12 @@ void liberarArtistas(Artista *raiz){
     }
     free(raiz);
 }
+
+//Reproducir cancion
+void reproducirCancion(Cancion *cancion){
+    if(cancion==NULL){
+        return;
+    }
+    printf("\nReproduciendo: %s\n", cancion->nombre);
+    cancion->reproducciones++;
+}
