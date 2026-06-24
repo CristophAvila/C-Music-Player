@@ -192,17 +192,31 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         }
 
         // Caso 3: dos hijos
-
         Usuario *sucesor=obtenerMenor(raiz->der);
-
         strcpy(raiz->correo, sucesor->correo);
         strcpy(raiz->nombre, sucesor->nombre);
         strcpy(raiz->pais, sucesor->pais);
         strcpy(raiz->username, sucesor->username);
         strcpy(raiz->password, sucesor->password);
 
+        //Librero datos guardados en raiz
+        liberarAmigos(raiz->amigos);
+        liberarHistorial(raiz->historial);
+        liberarPlaylist(raiz->playlists);
+
+        //asigno los datos de sucesor a raiz
+        raiz->amigos = sucesor->amigos;
+        raiz->historial = sucesor->historial;
+        raiz->playlists = sucesor->playlists;
+
+        //Elimino las referencias de sucesor a las listas
+        sucesor->amigos = NULL;
+        sucesor->historial = NULL;
+        sucesor->playlists = NULL;
+
         raiz->premium=sucesor->premium;
         raiz->plan=sucesor->plan;
+
         raiz->der = eliminarUsuario(raiz->der, sucesor->correo);
     }
 
