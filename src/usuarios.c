@@ -287,12 +287,9 @@ void agregarAmigo(Usuario *usuario, Usuario *amigo){
     }
 
     Amigo *nuevo=malloc(sizeof(Amigo));
-
     nuevo->usuario=amigo;
     nuevo->sig=usuario->amigos;
-
     usuario->amigos=nuevo;
-
     printf("Amigo agregado correctamente\n");
 }
 
@@ -303,10 +300,9 @@ void verificarPremium(Usuario *usuario){
     }
 
     int dia, mes, anio;
-
-    sscanf(usuario->fechaCompra, "%d/%d/%d", &dia, &mes, &anio);
-
-    struct tm compra={0};
+    sscanf(usuario->fechaCompra, "%d/%d/%d", &dia, &mes, &anio); //obtener la fecha de comora almacenada en el usuario
+   
+    struct tm compra={0}; //convertir la fecha de compra a formato time_t
     compra.tm_mday=dia;
     compra.tm_mon=mes-1;
     compra.tm_year=anio-1900;
@@ -314,11 +310,10 @@ void verificarPremium(Usuario *usuario){
     time_t fechaCompra=mktime(&compra);
     time_t fechaActual=time(NULL);
 
-    int dias=(int)(difftime(fechaActual, fechaCompra)/(60*60*24));
-
-    if(dias>=30){
-        usuario->premium=0;
-        usuario->fechaCompra[0]='\0';
+    int dias=(int)(difftime(fechaActual, fechaCompra)/(60*60*24)); //calcular los dias transcurridos desde la compra
+    if(dias>=30){ //si han pasado 30 dias
+        usuario->premium=0; //plan premium expira
+        usuario->fechaCompra[0]='\0'; //Elimina la fecha de compra si el plan expira
 
         printf("\n=====================================\n");
         printf("  Su suscripcion Premium ha expirado\n");
@@ -344,13 +339,11 @@ void comprarPremium(Usuario *usuario){
         return;
     }
 
-    //Obtener la fecha actual
+    //Obtener la fecha actual del sistema
     time_t hoy=time(NULL);
     struct tm *fecha=localtime(&hoy);
-
-    sprintf(usuario->fechaCompra, "%02d/%02d/%04d", fecha->tm_mday, fecha->tm_mon+1, fecha->tm_year+1900);
-
-    usuario->premium=1;
+    sprintf(usuario->fechaCompra, "%02d/%02d/%04d", fecha->tm_mday, fecha->tm_mon+1, fecha->tm_year+1900); //guardar la fecha de compra del usuario
+    usuario->premium=1; //activa el plan premium
 
     printf("\n=====================================\n");
     printf("   ¡Compra realizada con exito!\n");
