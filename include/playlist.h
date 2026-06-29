@@ -2,6 +2,9 @@
 #define PLAYLIST_H
 
 #include "artistas.h"
+//Declaracion anticipada para evitar dependencias circulares
+typedef struct Usuario Usuario; //en vez de <#include "usuarios.h">
+typedef struct ColaAnuncios ColaAnuncios; //en vez de <#include "anuncios.h">
 
 typedef struct NodoPlaylist NodoPlaylist;
 typedef struct Playlist Playlist;
@@ -43,7 +46,13 @@ void liberarPlaylist(Playlist *lista);
 //Buscar el nodo anterior al que se esta reproduciendo
 NodoPlaylist *buscarAnterior(Playlist *playlist, NodoPlaylist *actual);
 
-//Reproducir playlisy
-void reproducirPlaylist(Playlist *playlist);
+//Mostrar cancion antes de reproducir
+void mostrarCancion(Cancion *cancion);
+
+//Reproducir cancion
+void reproducirCancion(Usuario *usuario, Cancion *cancion, ColaAnuncios *cola);
+
+//Reproducir playlist
+void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola);
 
 #endif

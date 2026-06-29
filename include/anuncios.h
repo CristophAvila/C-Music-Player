@@ -1,6 +1,9 @@
 #ifndef ANUNCIOS_H
 #define ANUNCIOS_H
 
+//Declaracion anticipada para evitar dependencias circulares
+typedef struct Usuario Usuario; //en vez de <#include "usuarios.h">
+
 typedef struct Anuncio Anuncio;
 typedef struct ColaAnuncios ColaAnuncios;
 
@@ -32,4 +35,6 @@ void liberarAnuncios(ColaAnuncios *cola);
 //Inicializar la cola de anuncios en vacio
 void inicializarCola(ColaAnuncios *cola);
 
+//funcion para reproducir Anuncios
+void reproducirAnuncio(ColaAnuncios *cola, Usuario *usuario);
 #endif

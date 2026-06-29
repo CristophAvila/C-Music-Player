@@ -4,19 +4,31 @@
 #include "../include/utils.h"
 #include "../include/usuarios.h"
 #include "../include/artistas.h"
+#include "../include/reportes.h"
+#include "../include/datos.h"
+#include "../include/anuncios.h"
 
 //(FALTA CODIGO) busca de esta forma para saber donde nos falta agregar
 
 int main(){
     Usuario *raizUsuario=NULL;
     Artista *raizArtista=NULL;
+    ColaAnuncios cola;
+    inicializarCola(&cola);
+    cargarDatosInicialesAnuncios(&cola);
+
+    cargarDatosInicialesArtistas(&raizArtista); //ingreso de datos iniciales de artistas 
+    cargarDatosInicialesUsuarios(&raizUsuario, raizArtista); //ingreso de datos iniciales de usuarios
+
     int opcion; //opcion del menu
     int submenu; //opciones de los submenus
 
     //credenciales de administrador
     char adminUsername[18]; //username para administrador
     char adminPascode[12]; //un codigo para acceder al menu para administradores
-    strcpy(adminUsername, "ucuenca@admin.orp");
+
+    //Para no validar que este correo se usado por un usuario solamente cambiar para que el correo no sea algo normal
+    strcpy(adminUsername, "ucuenca@admin.orp"); //por ahora este funciona
     strcpy(adminPascode, "Ucuenca2025");
 
     int admin; //variable para saber si es admin
@@ -25,8 +37,8 @@ int main(){
 
    int salir; //Variable de opcion para salir del programa
    do{
-        printf("BIENBENIDO A SPOTIFY\n");
-        printf(" 1. Loggin\n");
+        printf("\nBIENBENIDO A SPOTIFY\n");
+        printf(" 1. Log In\n");
         printf(" 2. Salir\n");
         while(scanf("%d", &salir)!=1){
             getchar();
@@ -306,8 +318,8 @@ int main(){
                                                             if(buscarCancion(disco, nombreCancion)!=NULL){
                                                                 printf("La cancion ya existe\n");
                                                             }else{
-                                                                Cancion *nueva=crearCancion(nombreCancion, duracion, origen);
-                                                                agregarCancion(disco, nueva);
+                                                                Cancion *nueva=crearCancion(nombreCancion, duracion, origen, artista);
+                                                                agregarCancion(artista, disco, nueva);
                                                                 printf("Cancion agregada correctamente\n");
                                                             }
                                                         }
@@ -488,6 +500,10 @@ int main(){
                                     break;
                                 }
 
+                                if(usuario->playlists==NULL){
+                                    printf("No tiene una playlist para reproducir\n");
+                                    break;
+                                }
                                 char nombrePlaylist[100];
                                 obtenerInfo("Playlist: ", nombrePlaylist, 100);
 
@@ -497,7 +513,7 @@ int main(){
                                     break;
                                 }
 
-                                reproducirPlaylist(playlist);
+                                reproducirPlaylist(usuario, playlist, &cola);
 
                                 break;
                             };
@@ -539,6 +555,11 @@ int main(){
                                 switch(submenu){
                                     case 1:{ // Modificar Perfil
                                         printf("---------------- MODIFICAR PERFIL ----------------\n");
+                                        printf("Nombre   : %s\n", usuario->nombre);
+                                        printf("Pais     : %s\n", usuario->pais);
+                                        printf("Username : %s\n\n", usuario->username);
+                                        printf("Password : ************\n\n");
+
                                         int opcionModificar=mostrarOpcionesModificar();
                                         modificarUsuario(usuario, opcionModificar);
                                         break;
@@ -567,24 +588,54 @@ int main(){
                                         if(valido==1){//el password fue ingresado correctamente
                                             raizUsuario=eliminarUsuario(raizUsuario, usernameLogin);
                                             printf("Usuario eliminado correctamente\n");
+                                            submenu=7; //si eliminas el perfil sales
                                         }
-                                        submenu=7; //si eliminas el perfil sales
                                         break;
                                     }
                                     case 3:{ // Buscar Usuario
                                         int valido=0;
                                         char correo[100];
+                                        if(usuario->amigos!=NULL){
+                                            printf("\n-------------------- MIS AMIGOS --------------------\n");
+                                            Amigo *actual=usuario->amigos;
+                                            int cont=1;
+                                            while(actual!=NULL){
+                                                printf("%d.\n", cont);
+                                                printf("   Nombre   : %s\n", actual->usuario->nombre);
+                                                printf("   Username : %s\n", actual->usuario->username);
+                                                printf("   Correo   : %s\n\n", actual->usuario->correo);
+
+                                                actual=actual->sig;
+                                                cont++;
+                                            }
+                                        }
                                         printf("---------------- BUSCAR USUARIO ----------------\n");
                                         while(valido==0){
                                             obtenerInfo("Ingrese el correo: ", correo, 100);
                                             valido=validarCorreo(correo);
                                         }
 
-                                        Usuario *usuario=buscarUsuario(raizUsuario, correo);
+                                        Usuario *amigo=buscarUsuario(raizUsuario, correo);
 
-                                        if(usuario!=NULL){
-                                            //Aqui debo agregar como amigo (FALTA CODIGO)
-                                            
+                                        if(amigo!=NULL){
+                                            printf("Correo   : %s\n", amigo->correo);
+                                            printf("Nombre   : %s\n", amigo->nombre);
+                                            printf("Pais     : %s\n", amigo->pais);
+                                            printf("Username : %s\n", amigo->username);
+                                            char decisionAmistad[10];
+                                            int bandera=0; //bandera para salir de do while
+                                            do{
+                                                printf("\nDesea agregar como amigos\n");
+                                                obtenerInfo("'S' o 's' para Si y 'N' o 'n' para No: ", decisionAmistad, 10);
+                                                convertirMinusculas(decisionAmistad);
+
+                                                if(strlen(decisionAmistad)==1 && (decisionAmistad[0]=='s' || decisionAmistad[0]=='n')){
+                                                    if(decisionAmistad[0]=='s'){
+                                                        agregarAmigo(usuario, amigo);
+                                                    }
+                                                    bandera=1;
+                                                }
+                                            }while(bandera!=1);
                                         }else{
                                             printf("Usuario no encontrado\n");
                                         }
@@ -609,6 +660,10 @@ int main(){
                                                     break;
                                                 };
                                                 case 2:{ //Agregar cancion
+                                                    if(usuario->playlists==NULL){
+                                                        printf("No tienes una playlist para reproducir\n");
+                                                        break;
+                                                    }
                                                     char nombrePlaylist[100];
                                                     obtenerInfo("Playlist: ", nombrePlaylist, 100);
                                                     Playlist *playlist=buscarPlaylist(usuario->playlists, nombrePlaylist);
@@ -646,6 +701,10 @@ int main(){
                                                     break;
                                                 };
                                                 case 3:{ //Eliminar cancion
+                                                    if(usuario->playlists==NULL){
+                                                        printf("No tienes una playlist para reproducir\n");
+                                                        break;
+                                                    }
                                                     char nombrePlaylist[100];
                                                     obtenerInfo("Playlist: ", nombrePlaylist, 100);
                                                     Playlist *playlist=buscarPlaylist(usuario->playlists, nombrePlaylist);
@@ -659,6 +718,10 @@ int main(){
                                                     break;
                                                 };
                                                 case 4:{ //Mostrar playlist
+                                                    if(usuario->playlists==NULL){
+                                                        printf("No tienes una playlist para reproducir\n");
+                                                        break;
+                                                    }
                                                     char nombrePlaylist[100];
                                                     obtenerInfo("Playlist: ", nombrePlaylist, 100);
                                                     Playlist *playlist=buscarPlaylist(usuario->playlists, nombrePlaylist);
@@ -682,6 +745,10 @@ int main(){
                                         break;
                                     }
                                     case 5:{ // Reproducir
+                                        if(usuario->playlists==NULL){
+                                            printf("No tienes una playlist para reproducir\n");
+                                            break;
+                                        }
                                         char nombrePlaylist[100];
                                         obtenerInfo("Playlist: ", nombrePlaylist, 100);
 
@@ -691,11 +758,42 @@ int main(){
                                             break;
                                         }
 
-                                        reproducirPlaylist(playlist);
+                                        reproducirPlaylist(usuario, playlist, &cola);
                                         break;
                                     }
                                     case 6:{ // Reportes
-                                        //(FALTA CODIGO) para los reportes
+                                        int menuReportes;
+                                        do{
+                                            menuReportes=mostrarMenuReportes();
+                                            switch(menuReportes){
+                                                case 1:{ //Top 5 canciones
+                                                    generarTop5Canciones(raizArtista);
+                                                    break;
+                                                }
+                                                case 2:{ //Artistas favoritos
+                                                    generarArtistasFavoritos(usuario);
+                                                    break;
+                                                }
+                                                case 3:{ //Tiempo total reproducido
+                                                    generarTiempoTotal(usuario);
+                                                    break;
+                                                }
+                                                case 4:{ //Reporte de anuncios
+                                                    generarReporteAnuncios(usuario);
+                                                    break;
+                                                }
+                                                case 5:{ //Regresar
+                                                    generarTop5Cancionestxt(raizArtista);
+                                                    generarArtistasFavoritostxt(usuario);
+                                                    generarTiempoTotaltxt(usuario);
+                                                    generarReporteAnunciostxt(usuario);
+                                                    break;
+                                                }
+                                                default:{
+                                                    break;
+                                                }
+                                            }
+                                        }while(menuReportes!=5);
                                         printf("Reportes\n");
                                         break;
                                     }

@@ -4,7 +4,7 @@
 #include "playlist.h"
 #include "historial.h"
 
-// Declaracion anticipada para evitar dependencias circulares
+//Declaracion anticipada para evitar dependencias circulares
 typedef struct Usuario Usuario;
 typedef struct Amigo Amigo;
 typedef struct Premium Premium;
@@ -35,6 +35,12 @@ struct Usuario{
     int premium; // 0 = Free: 1 = Premium
     Premium plan;
 
+    //Campos que se agregaron para ayudar con los reportes
+    int cancionesEscuchadas;
+    int tiempoEscuchado;
+    int cancionesDesdeAnuncio;
+    int anunciosEscuchados;
+
     Playlist *playlists; // Lista de playlists del usuario
     Reproduccion *historial; // Historial de reproducciones (pila)
     Amigo *amigos; // Lista de amigos
@@ -62,8 +68,8 @@ void modificarUsuario(Usuario *usuario, int opcion);
 //Obtener el menor nodo de un subarbol
 Usuario *obtenerMenor(Usuario *raiz);
 
-//Liberar memoria para amigos
-void liberarAmigos(Amigo *lista);
+//liberar un usuario por completo
+void liberarUsuarioCompleto(Usuario *u);
 
 //Elimina un usuario
 Usuario *eliminarUsuario(Usuario *raiz, char correo[]);
@@ -71,4 +77,12 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]);
 //Liberar memoria para todos los usuarios
 void liberarUsuarios(Usuario *raiz);
 
+//Liberar memoria para amigos
+void liberarAmigos(Amigo *lista);
+
+//Busca si un amigo esta en la lista de amigos
+int existeAmigo(Usuario *usuario, Usuario *amigo);
+
+//Agrega un amigo
+void agregarAmigo(Usuario *usuario, Usuario *amigo);
 #endif

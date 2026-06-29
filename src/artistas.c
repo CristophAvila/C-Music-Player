@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "../include/artistas.h"
+#include "../include/utils.h"
 
 //Crea un artista
 Artista *crearArtista(char nombre[]){
@@ -41,7 +42,8 @@ Artista *buscarArtista(Artista *raiz, char nombre[]){
     if(raiz==NULL){
         return NULL;
     }
-    int comparacion=strcmp(nombre, raiz->nombre);
+
+    int comparacion=comparacionCadenas(nombre, raiz->nombre);
     if(comparacion==0){
         return raiz;
     }
@@ -101,17 +103,19 @@ Disco *buscarDisco(Artista *artista, char nombre[]){
         return NULL;
     }
     Disco *aux=artista->listaDiscos;
+    
     while(aux!=NULL){
-        if(strcmp(aux->nombre, nombre)==0){
+        int comparacion=comparacionCadenas(aux->nombre, nombre);
+        if(comparacion==0){
             return aux;
         }
-        aux = aux->sig;
+        aux=aux->sig;
     }
     return NULL;
 }
 
 //crea una nueva cancion
-Cancion *crearCancion(char nombre[], int duracion, char origen[]){
+Cancion *crearCancion(char nombre[], int duracion, char origen[], Artista *artista){
     Cancion *nuevo=malloc(sizeof(Cancion));
     if(nuevo==NULL){
         printf("Err. No hay memoria disponible\n");
@@ -122,13 +126,15 @@ Cancion *crearCancion(char nombre[], int duracion, char origen[]){
     nuevo->duracion=duracion;
     strcpy(nuevo->origen, origen);
     nuevo->reproducciones=0;
+    nuevo->artista=artista;
     nuevo->sig=NULL;
 
     return nuevo;
 }
 
 //Agrega una cancion al disco/album
-void agregarCancion(Disco *disco, Cancion *nueva){
+void agregarCancion(Artista *artista, Disco *disco, Cancion *nueva){
+    nueva->artista=artista;
     if(disco==NULL || nueva==NULL){
         return;
     }
@@ -149,7 +155,8 @@ void agregarCancion(Disco *disco, Cancion *nueva){
 Cancion *buscarCancion(Disco *disco, char nombre[]){
     Cancion *aux=disco->listaCanciones;
     while(aux!=NULL){
-        if(strcmp(aux->nombre, nombre)==0){
+        int comparacion=comparacionCadenas(aux->nombre, nombre);
+        if(comparacion==0){
             return aux;
         }
         aux=aux->sig;
@@ -184,11 +191,3 @@ void liberarArtistas(Artista *raiz){
     free(raiz);
 }
 
-//Reproducir cancion
-void reproducirCancion(Cancion *cancion){
-    if(cancion==NULL){
-        return;
-    }
-    printf("\nReproduciendo: %s\n", cancion->nombre);
-    cancion->reproducciones++;
-}

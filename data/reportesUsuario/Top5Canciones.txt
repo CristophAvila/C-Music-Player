@@ -1,0 +1,21 @@
+1. Hello
+   Artista: Adele
+   Reproducciones: 0
+
+2. Send My Love
+   Artista: Adele
+   Reproducciones: 0
+
+3. Easy On Me
+   Artista: Adele
+   Reproducciones: 0
+
+4. Just The Way You Are
+   Artista: Bruno Mars
+   Reproducciones: 0
+
+5. Grenade
+   Artista: Bruno Mars
+   Reproducciones: 0
+
+================================================

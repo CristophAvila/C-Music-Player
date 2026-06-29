@@ -11,6 +11,8 @@ struct Cancion{
     int duracion; // Duracion en segundos
     char origen[200]; // MP3, URL, etc.
     int reproducciones; // Cantidad de reproducciones
+
+    Artista *artista; //asignamos el artista de la cancion ayuda con los reportes
     Cancion *sig;
 };
 
@@ -53,10 +55,10 @@ void agregarDiscoArtista(Artista *artista, Disco *nuevo);
 Disco *buscarDisco(Artista *artista, char nombre[]);
 
 //crea una nueva cancion
-Cancion *crearCancion(char nombre[], int duracion, char origen[]);
+Cancion *crearCancion(char nombre[], int duracion, char origen[], Artista *artista);
 
 //Agrega una cancion al disco/album
-void agregarCancion(Disco *disco, Cancion *nueva);
+void agregarCancion(Artista *artista, Disco *disco, Cancion *nueva);
 
 //Busca un cancion
 Cancion *buscarCancion(Disco *disco, char nombre[]);
@@ -64,7 +66,5 @@ Cancion *buscarCancion(Disco *disco, char nombre[]);
 //Libera toda la memoria del ABB de artistas
 void liberarArtistas(Artista *raiz);
 
-//Reproducir cancion
-void reproducirCancion(Cancion *cancion);
 
 #endif

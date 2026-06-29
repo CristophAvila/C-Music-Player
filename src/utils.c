@@ -21,7 +21,7 @@ int mostrarMenuPrincipal(){
     printf(" 2. Artistas\n");
     printf(" 3. Playlists\n");
     printf(" 4. Reproducir\n");
-    printf(" 5. Salir\n");
+    printf(" 5. Log Out\n");
 
     printf("\n\nSeleccione una opcion: ");
     int i;
@@ -190,6 +190,19 @@ void convertirMinusculas(char cadena[]){
     }
 }
 
+//Compara dos cadenas
+int comparacionCadenas(char cadena[], char aux[]){
+   char auxCadena[100];
+   char auxAux[100];
+
+   strcpy(auxCadena, cadena);
+   strcpy(auxAux, aux);
+   convertirMinusculas(auxCadena);
+   convertirMinusculas(auxAux);
+   return strcmp(auxCadena, auxAux);
+
+}
+
 //obtener informacion del usuario
 void obtenerInfo(char mensaje[], char info[], int tamano){
     int valido=0;
@@ -227,7 +240,6 @@ int mostrarMenuPrincipalUsuario(){
     printf("\n----------| SPOTIFY |----------\n");
     printf(" 1. Modificar Perfil\n"); //modifico perfil
     printf(" 2. Eliminar Perfil\n"); //eliminar cuenta
-
     printf(" 3. Buscar Usuario\n"); //para agreagar como amigo
     printf(" 4. Playlist\n"); 
     printf(" 5. Reproducir\n");
@@ -243,3 +255,20 @@ int mostrarMenuPrincipalUsuario(){
     return i;
 }
 
+//Muestra el menu de reportes
+int mostrarMenuReportes(){
+    printf("\n----------| REPORTES |----------\n");
+    printf(" 1. Top 5 canciones\n");
+    printf(" 2. Artistas favoritos\n");
+    printf(" 3. Tiempo total reproducido\n");
+    printf(" 4. Reporte de anuncios\n"); 
+    printf(" 5. Regresar\n");
+
+    printf("\n\nSeleccione una opcion: ");
+    int i;
+    while(scanf("%d", &i)!=1){
+        getchar();
+    }
+    getchar();
+    return i;
+}

@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "../include/playlist.h"
+#include "../include/usuarios.h"
+#include "../include/anuncios.h"
 
 //Crea un playlist vacio
 Playlist *crearPlaylist(char nombre[]){
@@ -155,8 +157,46 @@ NodoPlaylist *buscarAnterior(Playlist *playlist, NodoPlaylist *actual){
     return NULL;
 }
 
+//Mostrar cancion antes de reproducir
+void mostrarCancion(Cancion *cancion){
+    if(cancion==NULL){
+        return;
+    }
+
+    printf("\n============== CANCION ACTUAL ==============\n");
+    printf("Cancion : %s\n", cancion->nombre);
+    printf("Duracion: %d segundos\n", cancion->duracion);
+    printf("Origen  : %s\n", cancion->origen);
+    printf("============================================\n");
+}
+
+//Reproducir cancion
+void reproducirCancion(Usuario *usuario, Cancion *cancion, ColaAnuncios *cola){
+    if(usuario==NULL || cancion==NULL){
+        return;
+    }
+
+    printf("\n*************** REPRODUCIENDO ***************\n");
+    printf("    Cancion : %s\n", cancion->nombre);
+    printf("    Duracion: %d segundos\n", cancion->duracion);
+    printf("*********************************************\n");
+
+    //Actualizar estadisticas
+    cancion->reproducciones++;
+
+    usuario->cancionesEscuchadas++;
+    usuario->tiempoEscuchado+=cancion->duracion;
+
+    agregarHistorial(usuario, cancion);
+    if(!usuario->premium){
+        usuario->cancionesDesdeAnuncio++;
+        if(usuario->cancionesDesdeAnuncio>=3){
+            reproducirAnuncio(usuario, &cola);
+        }
+    }
+}
 //Reproducir playlisy
-void reproducirPlaylist(Playlist *playlist){
+void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola){
     if(playlist==NULL){
         return;
     }
@@ -169,14 +209,13 @@ void reproducirPlaylist(Playlist *playlist){
     NodoPlaylist *actual=playlist->canciones;
 
     int opcionReproducir;
+    reproducirCancion(usuario, actual->cancion, &cola);
     do{
-        printf("\nReproduciendo: %s\n",
-            actual->cancion->nombre);
-
-        printf("1. Siguiente\n");
-        printf("2. Anterior\n");
-        printf("3. Mostrar actual\n");
-        printf("4. Salir\n");
+        printf("  1. Reproducir\n");
+        printf("  2. Siguiente\n");
+        printf("  3. Anterior\n");
+        printf("  4. Mostrar actual\n");
+        printf("5. Salir\n");
         
         printf("Opcion: ");
         while(scanf("%d",&opcionReproducir)!=1){
@@ -185,25 +224,34 @@ void reproducirPlaylist(Playlist *playlist){
         getchar();
 
         switch(opcionReproducir){
-            case 1:{
+            case 1:{ //Reproducir cancion
+                reproducirCancion(usuario, actual->cancion, &cola);
+                break;
+            }
+            case 2:{ //Siguiente
                 if(actual->sig!=NULL){
                     actual=actual->sig;
+                    mostrarCancion(actual->cancion);
                 }else{
                     printf("Ultima cancion\n");
                 }
                 break;
             }
-            case 2:{
+            case 3:{ //Anterior
                 NodoPlaylist *anterior=buscarAnterior(playlist, actual);
                 if(anterior!=NULL){
                     actual=anterior;
+                    mostrarCancion(actual->cancion);
                 }else{
                     printf("Primera cancion\n");
                 }
                 break;
             }
-            case 3:{
-                printf("Cancion actual: %s\n", actual->cancion->nombre);
+            case 4:{ //Mostrar actual
+                mostrarCancion(actual->cancion);
+                break;
+            }
+            case 5:{ //Salir
                 break;
             }
             default:{
@@ -211,5 +259,5 @@ void reproducirPlaylist(Playlist *playlist){
                 break;
             }
         }
-    }while(opcionReproducir!=4);
+    }while(opcionReproducir!=5);
 }

@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "../include/anuncios.h"
+#include "../include/usuarios.h"
+
 
 //Inserta un anuncio en la cola
 void encolarAnuncio(ColaAnuncios *cola, char contenido[], char anunciante[]){
@@ -72,4 +74,36 @@ void liberarAnuncios(ColaAnuncios *cola){
 void inicializarCola(ColaAnuncios *cola){
     cola->frente=NULL;
     cola->final=NULL;
+}
+
+//funcion para reproducir Anuncios
+void reproducirAnuncio(ColaAnuncios *cola, Usuario *usuario){
+    if(usuario==NULL || cola==NULL){
+        return;
+    }
+
+    if(cola->frente==NULL){
+        printf("No hay anuncios disponibles.\n");
+        return;
+    }
+
+    Anuncio *actual = cola->frente;
+
+    printf("\n=====================================\n");
+    printf("          PUBLICIDAD SPOTIFY\n");
+    printf("=====================================\n");
+    printf("Anunciante: %s\n", actual->anunciante);
+    printf("Anuncio   : %s\n", actual->contenido);
+    printf("=====================================\n");
+
+    usuario->anunciosEscuchados++;
+    usuario->cancionesDesdeAnuncio = 0;
+
+    // Mover el anuncio al final para rotarlo
+    if(cola->frente != cola->final){
+        cola->frente = actual->sig;
+        cola->final->sig = actual;
+        cola->final = actual;
+        actual->sig = NULL;
+    }
 }

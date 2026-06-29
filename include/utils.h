@@ -34,6 +34,9 @@ void convertirMayusculas(char cadena[]);
 //Convierte una cadena a minusculas.
 void convertirMinusculas(char cadena[]);
 
+//Compara dos cadenas
+int comparacionCadenas(char cadena[], char aux[]);
+
 //obtener informacion del usuario
 void obtenerInfo(char mensaje[], char info[], int tamano);
 
@@ -43,4 +46,6 @@ int validarAdmin(char adminUsername[], char adminPascode[], char username[100], 
 //Muestra el menu principal para el usuario.
 int mostrarMenuPrincipalUsuario();
 
+//Muestra el menu de reportes
+int mostrarMenuReportes();
 #endif

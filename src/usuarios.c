@@ -28,6 +28,11 @@ Usuario *crearUsuario(char correo[], char nombre[], char pais[], char username[]
     nuevo->plan.valor=0;
     nuevo->plan.validezDias=0;
 
+    nuevo->cancionesEscuchadas=0;
+    nuevo->tiempoEscuchado=0;
+    nuevo->cancionesDesdeAnuncio=0;
+    nuevo->anunciosEscuchados=0;
+
     nuevo->playlists=NULL;
     nuevo->historial=NULL;
     nuevo->amigos=NULL;
@@ -48,7 +53,8 @@ Usuario *insertarUsuario(Usuario *raiz, Usuario *nuevo){
     }else if(strcmp(nuevo->correo, raiz->correo)>0){
         raiz->der=insertarUsuario(raiz->der, nuevo);
     }else{
-        printf("%s: Usuario con este correo ya existe\n", nuevo->correo);
+        
+        printf("%s :Err. Ya existe un usuario con este correo.\n", nuevo->correo);
         free(nuevo);
     }
     return raiz;
@@ -213,15 +219,15 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         sucesor->amigos = NULL;
         sucesor->historial = NULL;
         sucesor->playlists = NULL;
-
         raiz->premium=sucesor->premium;
         raiz->plan=sucesor->plan;
-
+        
         raiz->der = eliminarUsuario(raiz->der, sucesor->correo);
     }
 
     return raiz;
 }
+
 //Liberar memoria para todos los usuarios
 void liberarUsuarios(Usuario *raiz){
     if(raiz == NULL){
@@ -243,4 +249,47 @@ void liberarAmigos(Amigo *lista){
 
         free(aux);
     }
+}
+
+//Busca si un amigo esta en la lista de amigos
+int existeAmigo(Usuario *usuario, Usuario *amigo){
+    if(usuario==NULL || amigo==NULL){
+        return 0;
+    }
+
+    Amigo *actual=usuario->amigos;
+    while(actual!=NULL){
+        if(actual->usuario==amigo){
+            return 1; //El amigo ya existe
+        }
+        actual=actual->sig;
+    }
+    
+    return 0; //No existe
+}
+
+//Agrega un amigo
+void agregarAmigo(Usuario *usuario, Usuario *amigo){
+    if(usuario==NULL || amigo==NULL){
+        return;
+    }
+
+    if(usuario==amigo){
+        printf("No puedes agregarte a ti mismo\n");
+        return;
+    }
+
+    if(existeAmigo(usuario, amigo)){
+        printf("Ese usuario ya es tu amigo\n");
+        return;
+    }
+
+    Amigo *nuevo=malloc(sizeof(Amigo));
+
+    nuevo->usuario=amigo;
+    nuevo->sig=usuario->amigos;
+
+    usuario->amigos=nuevo;
+
+    printf("Amigo agregado correctamente\n");
 }
