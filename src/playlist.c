@@ -191,7 +191,7 @@ void reproducirCancion(Usuario *usuario, Cancion *cancion, ColaAnuncios *cola){
     if(!usuario->premium){
         usuario->cancionesDesdeAnuncio++;
         if(usuario->cancionesDesdeAnuncio>=3){
-            reproducirAnuncio(usuario, &cola);
+            reproducirAnuncio(cola, usuario);
         }
     }
 }
@@ -209,7 +209,7 @@ void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola
     NodoPlaylist *actual=playlist->canciones;
 
     int opcionReproducir;
-    reproducirCancion(usuario, actual->cancion, &cola);
+    reproducirCancion(usuario, actual->cancion, cola);
     do{
         printf("  1. Reproducir\n");
         printf("  2. Siguiente\n");
@@ -225,7 +225,7 @@ void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola
 
         switch(opcionReproducir){
             case 1:{ //Reproducir cancion
-                reproducirCancion(usuario, actual->cancion, &cola);
+                reproducirCancion(usuario, actual->cancion, cola);
                 break;
             }
             case 2:{ //Siguiente
