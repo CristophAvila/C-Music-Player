@@ -1,5 +1,6 @@
 #include <stdio.h> 
 #include <stdlib.h>
+#include <unistd.h>
 
 #include "../include/reportes.h"
 #include "../include/usuarios.h"
@@ -355,6 +356,9 @@ void generarReporteAnunciostxt(Usuario *usuario){
     FILE *archivo=fopen("data/reportesUsuario/ReporteAnuncios.txt", "w"); // crea el reporte
     if (archivo==NULL){
         printf("Err. al crear el reporte RA\n");
+        char ruta[1024];
+        getcwd(ruta, sizeof(ruta));
+        printf("Directorio actual: %s\n", ruta);
         return;
     }
 
