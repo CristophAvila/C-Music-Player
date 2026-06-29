@@ -927,6 +927,7 @@ int main(){
     
     liberarUsuarios(raizUsuario);
     liberarArtistas(raizArtista);
+    liberarAnuncios(&cola);
     printf("Memoria liberada correctamente\n");
     return 0;
 }
