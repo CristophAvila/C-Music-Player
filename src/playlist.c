@@ -171,7 +171,7 @@ void mostrarCancion(Cancion *cancion){
 }
 
 //Reproducir cancion
-void reproducirCancion(Usuario *usuario, Cancion *cancion, ColaAnuncios *cola){
+void reproducirCancion(Usuario *usuario, Cancion *cancion){
     if(usuario==NULL || cancion==NULL){
         return;
     }
@@ -186,14 +186,11 @@ void reproducirCancion(Usuario *usuario, Cancion *cancion, ColaAnuncios *cola){
 
     usuario->cancionesEscuchadas++;
     usuario->tiempoEscuchado+=cancion->duracion;
-
-    agregarHistorial(usuario, cancion);
     if(!usuario->premium){
         usuario->cancionesDesdeAnuncio++;
-        if(usuario->cancionesDesdeAnuncio>=3){
-            reproducirAnuncio(cola, usuario);
-        }
     }
+
+    agregarHistorial(usuario, cancion);
 }
 //Reproducir playlisy
 void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola){
@@ -209,7 +206,7 @@ void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola
     NodoPlaylist *actual=playlist->canciones;
 
     int opcionReproducir;
-    reproducirCancion(usuario, actual->cancion, cola);
+    reproducirCancion(usuario, actual->cancion);
     do{
         printf("  1. Reproducir\n");
         printf("  2. Siguiente\n");
@@ -225,7 +222,10 @@ void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola
 
         switch(opcionReproducir){
             case 1:{ //Reproducir cancion
-                reproducirCancion(usuario, actual->cancion, cola);
+                reproducirCancion(usuario, actual->cancion);
+                if(usuario->cancionesDesdeAnuncio>=3){
+                    reproducirAnuncio(cola, usuario);
+                }
                 break;
             }
             case 2:{ //Siguiente

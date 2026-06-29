@@ -9,6 +9,7 @@
 #include "../include/anuncios.h"
 
 //(FALTA CODIGO) busca de esta forma para saber donde nos falta agregar
+//falta agregar una funcion que de la cancion mas escuchada de un amigo y la recomiende (pude hacerse un campo en la estuctura de usuario)
 
 int main(){
     Usuario *raizUsuario=NULL;
@@ -550,6 +551,23 @@ int main(){
                         }
                         
                         if(valido==1){//existe el usuario y el password fue ingresado correctamente
+                            //cuando entra el usuario y no es premium preguntar si desea comprar
+                            if(!usuario->premium){
+                                printf("Desea comprar el plan Premium\n");
+                                printf(" 1. SI\n");
+                                printf(" 2. NO\n");
+                                int plan;
+                                printf("\nSeleccione una opcion: ");
+                                while(scanf("%d", &plan)!=1){
+                                    getchar();
+                                }
+                                getchar();
+                                if(plan==1){
+                                    printf("Felicidades ahora podras disfurtar \n");
+                                    printf("de tu musica favorita sin anuncios\n");
+                                    usuario->premium=1;
+                                }
+                            }
                             do{ //codigo para cuando es un usuario
                                 submenu=mostrarMenuPrincipalUsuario();
                                 switch(submenu){
@@ -557,8 +575,14 @@ int main(){
                                         printf("---------------- MODIFICAR PERFIL ----------------\n");
                                         printf("Nombre   : %s\n", usuario->nombre);
                                         printf("Pais     : %s\n", usuario->pais);
-                                        printf("Username : %s\n\n", usuario->username);
+                                        printf("Username : %s\n", usuario->username);
                                         printf("Password : ************\n\n");
+
+                                        if(!usuario->premium){
+                                            printf("usuario NO PREMIUM\n\n");
+                                        }else{
+                                            printf("Usuario premium\n");
+                                        }
 
                                         int opcionModificar=mostrarOpcionesModificar();
                                         modificarUsuario(usuario, opcionModificar);
@@ -722,11 +746,24 @@ int main(){
                                                         printf("No tienes una playlist para reproducir\n");
                                                         break;
                                                     }
+                                                    if(usuario->playlists!=NULL){
+                                                        printf("\n-------------------- MIS PLAYLIST --------------------\n");
+                                                        Playlist *actual=usuario->playlists;
+                                                        int cont=1;
+                                                        while(actual!=NULL){
+                                                            printf("%d.\n", cont);
+                                                            printf("   Nombre   : %s\n", actual->nombre);
+                                                        
+                                                            actual=actual->sig;
+                                                            cont++;
+                                                        }
+                                                    }
+                                                    printf("-----------------------------------------------------\n");
                                                     char nombrePlaylist[100];
-                                                    obtenerInfo("Playlist: ", nombrePlaylist, 100);
+                                                    obtenerInfo("Nombre de Playlist: ", nombrePlaylist, 100);
                                                     Playlist *playlist=buscarPlaylist(usuario->playlists, nombrePlaylist);
                                                     if(playlist==NULL){
-                                                        printf("Playlist no encontrada\n");
+                                                        printf("Playlist no existe\n");
                                                         break;
                                                     }else{
                                                         mostrarPlaylist(playlist);
@@ -749,12 +786,25 @@ int main(){
                                             printf("No tienes una playlist para reproducir\n");
                                             break;
                                         }
+                                        if(usuario->playlists!=NULL){
+                                            printf("\n-------------------- MIS PLAYLIST --------------------\n");
+                                            Playlist *actual=usuario->playlists;
+                                            int cont=1;
+                                            while(actual!=NULL){
+                                                printf("%d.\n", cont);
+                                                printf("   Nombre   : %s\n", actual->nombre);
+                                            
+                                                actual=actual->sig;
+                                                cont++;
+                                            }
+                                        }
+                                        printf("-----------------------------------------------------\n");
                                         char nombrePlaylist[100];
-                                        obtenerInfo("Playlist: ", nombrePlaylist, 100);
+                                        obtenerInfo("Nombre de Playlist: ", nombrePlaylist, 100);
 
                                         Playlist *playlist=buscarPlaylist(usuario->playlists, nombrePlaylist);
                                         if(playlist==NULL){
-                                            printf("Playlist no encontrada\n");
+                                            printf("Playlist no existe\n");
                                             break;
                                         }
 
@@ -782,7 +832,16 @@ int main(){
                                                     generarReporteAnuncios(usuario);
                                                     break;
                                                 }
-                                                case 5:{ //Regresar
+                                                case 5:{ //Historial
+                                                    if(usuario->historial!=NULL){
+                                                        printf("\n-------------------- HISTORIAL --------------------\n");
+                                                        peekHistorial(usuario->historial);
+                                                    }else{
+                                                        printf("No se registrado un historial\n");
+                                                    }
+                                                    break;
+                                                }
+                                                case 6:{ //Regresar
                                                     generarTop5Cancionestxt(raizArtista);
                                                     generarArtistasFavoritostxt(usuario);
                                                     generarTiempoTotaltxt(usuario);
@@ -793,7 +852,7 @@ int main(){
                                                     break;
                                                 }
                                             }
-                                        }while(menuReportes!=5);
+                                        }while(menuReportes!=6);
                                         printf("Reportes\n");
                                         break;
                                     }

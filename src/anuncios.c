@@ -89,12 +89,12 @@ void reproducirAnuncio(ColaAnuncios *cola, Usuario *usuario){
 
     Anuncio *actual = cola->frente;
 
-    printf("\n=====================================\n");
-    printf("          PUBLICIDAD SPOTIFY\n");
-    printf("=====================================\n");
+    printf("\n===============================================================\n");
+    printf("          PUBLICIDAD \n");
+    printf("----------------------------------------------------------------\n");
     printf("Anunciante: %s\n", actual->anunciante);
     printf("Anuncio   : %s\n", actual->contenido);
-    printf("=====================================\n");
+    printf("==============================================================\n");
 
     usuario->anunciosEscuchados++;
     usuario->cancionesDesdeAnuncio = 0;

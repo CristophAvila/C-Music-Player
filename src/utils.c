@@ -262,7 +262,8 @@ int mostrarMenuReportes(){
     printf(" 2. Artistas favoritos\n");
     printf(" 3. Tiempo total reproducido\n");
     printf(" 4. Reporte de anuncios\n"); 
-    printf(" 5. Regresar\n");
+    printf(" 5. Historial\n");
+    printf(" 6. Regresar\n");
 
     printf("\n\nSeleccione una opcion: ");
     int i;

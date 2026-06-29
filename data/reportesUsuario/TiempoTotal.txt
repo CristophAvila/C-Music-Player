@@ -1,10 +1,10 @@
 
 ============= REPORTE =============
 Usuario             : andy20
-Canciones escuchadas: 0
+Canciones escuchadas: 47
 
 ---------- TIEMPO TOTAL ----------
-    Horas   : 0
-    Minutos : 0
-    Segundos: 0
+    Horas   : 2
+    Minutos : 31
+    Segundos: 57
 ===================================

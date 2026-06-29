@@ -50,7 +50,7 @@ NodoPlaylist *buscarAnterior(Playlist *playlist, NodoPlaylist *actual);
 void mostrarCancion(Cancion *cancion);
 
 //Reproducir cancion
-void reproducirCancion(Usuario *usuario, Cancion *cancion, ColaAnuncios *cola);
+void reproducirCancion(Usuario *usuario, Cancion *cancion);
 
 //Reproducir playlist
 void reproducirPlaylist(Usuario *usuario, Playlist *playlist, ColaAnuncios *cola);
