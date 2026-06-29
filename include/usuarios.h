@@ -93,4 +93,7 @@ void verificarPremium(Usuario *usuario);
 //Compra el plan Premium por 30 dias
 void comprarPremium(Usuario *usuario);
 
+//Devuelve la cancion mas escuchada de un usuario
+Cancion *cancionFavorita(Usuario *usuario);
+
 #endif

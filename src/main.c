@@ -624,11 +624,16 @@ int main(){
                                             Amigo *actual=usuario->amigos;
                                             int cont=1;
                                             while(actual!=NULL){
+                                                Cancion *favorita = cancionFavorita(actual->usuario);
                                                 printf("%d.\n", cont);
                                                 printf("   Nombre   : %s\n", actual->usuario->nombre);
                                                 printf("   Username : %s\n", actual->usuario->username);
                                                 printf("   Correo   : %s\n\n", actual->usuario->correo);
-
+                                                if(favorita!=NULL){
+                                                    printf("\nCancion recomendada: %s\n\n", favorita->nombre);
+                                                }else{
+                                                    printf("No hay recomendaciones\n\n");
+                                                }
                                                 actual=actual->sig;
                                                 cont++;
                                             }

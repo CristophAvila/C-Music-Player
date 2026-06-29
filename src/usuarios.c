@@ -359,3 +359,68 @@ void comprarPremium(Usuario *usuario){
     printf(" Valor de compra: $%.2f\n", usuario->plan.valor);
     printf("=====================================\n");
 }
+
+//structura statica
+typedef struct ContadorCancion{
+    Cancion *cancion;
+    int reproducciones;
+    struct ContadorCancion *sig;
+}ContadorCancion;
+
+ContadorCancion *buscarContador(ContadorCancion *lista, Cancion *cancion){
+    while(lista!=NULL){
+        if(lista->cancion==cancion){
+            return lista;
+        }
+        lista=lista->sig;
+    }
+    return NULL;
+}
+
+void agregarContador(ContadorCancion **lista, Cancion *cancion){
+    ContadorCancion *nuevo=malloc(sizeof(ContadorCancion));
+    nuevo->cancion=cancion;
+    nuevo->reproducciones=1;
+    nuevo->sig=*lista;
+    *lista=nuevo;
+}
+void liberarContadores(ContadorCancion *lista){
+    ContadorCancion *aux;
+    while(lista!=NULL){
+        aux=lista;
+        lista=lista->sig;
+        free(aux);
+    }
+}
+
+//Devuelve la cancion mas escuchada de un usuario
+Cancion *cancionFavorita(Usuario *usuario){
+    if(usuario==NULL || usuario->historial==NULL){
+        return NULL;
+    }
+
+    ContadorCancion *lista=NULL;
+    Reproduccion *actual=usuario->historial;
+    while(actual!=NULL){
+        ContadorCancion *aux=buscarContador(lista, actual->cancion);
+        if(aux==NULL){
+            agregarContador(&lista, actual->cancion);
+        }else{
+            aux->reproducciones++;
+        }
+        actual=actual->sig;
+    }
+
+    ContadorCancion *mayor=lista;
+    ContadorCancion *aux=lista;
+
+    while(aux!=NULL){
+        if(aux->reproducciones > mayor->reproducciones){
+            mayor=aux;
+        }
+        aux=aux->sig;
+    }
+    Cancion *favorita=mayor->cancion;
+    liberarContadores(lista);
+    return favorita;
+}
