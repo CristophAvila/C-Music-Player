@@ -553,8 +553,9 @@ int main(){
                         
                         if(valido==1){//existe el usuario y el password fue ingresado correctamente
                             //cuando entra el usuario y no es premium preguntar si desea comprar
+                            verificarPremium(usuario);
                             if(!usuario->premium){
-                                printf("Desea comprar el plan Premium\n");
+                                printf("\nDesea comprar el plan Premium\n");
                                 printf(" 1. SI\n");
                                 printf(" 2. NO\n");
                                 int plan;
@@ -564,9 +565,7 @@ int main(){
                                 }
                                 getchar();
                                 if(plan==1){
-                                    printf("Felicidades ahora podras disfurtar \n");
-                                    printf("de tu musica favorita sin anuncios\n");
-                                    usuario->premium=1;
+                                    comprarPremium(usuario);
                                 }
                             }
                             do{ //codigo para cuando es un usuario

@@ -40,6 +40,7 @@ struct Usuario{
     int tiempoEscuchado;
     int cancionesDesdeAnuncio;
     int anunciosEscuchados;
+    char fechaCompra[11];
 
     Playlist *playlists; // Lista de playlists del usuario
     Reproduccion *historial; // Historial de reproducciones (pila)
@@ -85,4 +86,11 @@ int existeAmigo(Usuario *usuario, Usuario *amigo);
 
 //Agrega un amigo
 void agregarAmigo(Usuario *usuario, Usuario *amigo);
+
+//Verificar si el plan premium sigue vigente
+void verificarPremium(Usuario *usuario);
+
+//Compra el plan Premium por 30 dias
+void comprarPremium(Usuario *usuario);
+
 #endif

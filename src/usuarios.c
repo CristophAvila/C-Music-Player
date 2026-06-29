@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <time.h>
 
 #include "../include/usuarios.h"
 #include "../include/utils.h"
@@ -25,13 +26,14 @@ Usuario *crearUsuario(char correo[], char nombre[], char pais[], char username[]
 
     nuevo->premium=0;
 
-    nuevo->plan.valor=0;
+    nuevo->plan.valor=9.99;
     nuevo->plan.validezDias=0;
 
     nuevo->cancionesEscuchadas=0;
     nuevo->tiempoEscuchado=0;
     nuevo->cancionesDesdeAnuncio=0;
     nuevo->anunciosEscuchados=0;
+    nuevo->fechaCompra[0]='\0';
 
     nuevo->playlists=NULL;
     nuevo->historial=NULL;
@@ -292,4 +294,68 @@ void agregarAmigo(Usuario *usuario, Usuario *amigo){
     usuario->amigos=nuevo;
 
     printf("Amigo agregado correctamente\n");
+}
+
+//Verificar si el plan premium sigue vigente
+void verificarPremium(Usuario *usuario){
+    if(usuario==NULL || !usuario->premium){
+        return;
+    }
+
+    int dia, mes, anio;
+
+    sscanf(usuario->fechaCompra, "%d/%d/%d", &dia, &mes, &anio);
+
+    struct tm compra={0};
+    compra.tm_mday=dia;
+    compra.tm_mon=mes-1;
+    compra.tm_year=anio-1900;
+
+    time_t fechaCompra=mktime(&compra);
+    time_t fechaActual=time(NULL);
+
+    int dias=(int)(difftime(fechaActual, fechaCompra)/(60*60*24));
+
+    if(dias>=30){
+        usuario->premium=0;
+        usuario->fechaCompra[0]='\0';
+
+        printf("\n=====================================\n");
+        printf("  Su suscripcion Premium ha expirado\n");
+        printf("   Ahora pertenece al plan Free\n");
+        printf("=====================================\n");
+    }else{
+        printf("\n=====================================\n");
+        printf("       Bienvenido %s\n", usuario->username);
+        printf("           Premium activo.\n");
+        printf("      Dias restantes: %d\n", 30-dias);
+        printf("=====================================\n");
+    }
+}
+
+//Compra el plan Premium por 30 dias
+void comprarPremium(Usuario *usuario){
+    if(usuario==NULL){
+        return;
+    }
+
+    if(usuario->premium){
+        printf("Usted ya posee un plan Premium.\n");
+        return;
+    }
+
+    //Obtener la fecha actual
+    time_t hoy=time(NULL);
+    struct tm *fecha=localtime(&hoy);
+
+    sprintf(usuario->fechaCompra, "%02d/%02d/%04d", fecha->tm_mday, fecha->tm_mon+1, fecha->tm_year+1900);
+
+    usuario->premium=1;
+
+    printf("\n=====================================\n");
+    printf("   ¡Compra realizada con exito!\n");
+    printf(" Plan Premium activado por 30 dias.\n");
+    printf(" Fecha de compra: %s\n", usuario->fechaCompra);
+    printf(" Valor de compra: $%.2f\n", usuario->plan.valor);
+    printf("=====================================\n");
 }

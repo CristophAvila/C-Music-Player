@@ -368,6 +368,7 @@ void generarReporteAnunciostxt(Usuario *usuario){
         fprintf(archivo, "Usuario : %s\n", usuario->username);
         fprintf(archivo, "Usuario Premium\n");
         fprintf(archivo, "No recibe anuncios.\n");
+        fclose(archivo);
         return;
     }
 
