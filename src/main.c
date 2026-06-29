@@ -9,8 +9,6 @@
 #include "../include/anuncios.h"
 
 //(FALTA CODIGO) busca de esta forma para saber donde nos falta agregar
-//falta agregar una funcion que de la cancion mas escuchada de un amigo y la recomiende (pude hacerse un campo en la estuctura de usuario)
-//nuevamente chequear si la memoria se libera correctamente
 
 int main(){
     Usuario *raizUsuario=NULL;

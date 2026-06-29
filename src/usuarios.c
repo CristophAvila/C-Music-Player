@@ -360,31 +360,31 @@ void comprarPremium(Usuario *usuario){
     printf("=====================================\n");
 }
 
-//structura statica
+//Estructura aux para contar cuantas veces aparece cada cancion en el historial
 typedef struct ContadorCancion{
-    Cancion *cancion;
-    int reproducciones;
+    Cancion *cancion; //cancion almacenada
+    int reproducciones; //cantidad de veces en el historial
     struct ContadorCancion *sig;
 }ContadorCancion;
 
-ContadorCancion *buscarContador(ContadorCancion *lista, Cancion *cancion){
+// tres funciones estaticas
+ContadorCancion *buscarContador(ContadorCancion *lista, Cancion *cancion){ //Busca una cancion dentro de la lista de contadores
     while(lista!=NULL){
         if(lista->cancion==cancion){
             return lista;
         }
-        lista=lista->sig;
+        lista=lista->sig; //la cancion ya existe en la lista
     }
-    return NULL;
+    return NULL; //la cancion no ha sido registrada
 }
-
-void agregarContador(ContadorCancion **lista, Cancion *cancion){
+void agregarContador(ContadorCancion **lista, Cancion *cancion){ //agrega una cancion a la lista aux
     ContadorCancion *nuevo=malloc(sizeof(ContadorCancion));
     nuevo->cancion=cancion;
-    nuevo->reproducciones=1;
-    nuevo->sig=*lista;
+    nuevo->reproducciones=1; //si se agrega por primera vez ya tiene una reproduccion
+    nuevo->sig=*lista; //inserta al inicio de la lista
     *lista=nuevo;
 }
-void liberarContadores(ContadorCancion *lista){
+void liberarContadores(ContadorCancion *lista){ //libera toda la memoria del heap que se utilizo 
     ContadorCancion *aux;
     while(lista!=NULL){
         aux=lista;
@@ -421,6 +421,6 @@ Cancion *cancionFavorita(Usuario *usuario){
         aux=aux->sig;
     }
     Cancion *favorita=mayor->cancion;
-    liberarContadores(lista);
+    liberarContadores(lista); 
     return favorita;
 }
