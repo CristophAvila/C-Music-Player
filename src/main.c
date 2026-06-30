@@ -38,8 +38,8 @@ int main(){
    int salir; //Variable de opcion para salir del programa
    do{
         logoSpotify(); //Muestra el logo de spotify
-        printf("\n\t1. Log In\n\n");
-        printf("\t2. Salir\n\n");
+        printf("\n  1. Log In\n\n");
+        printf("  2. Salir\n\n");
         printf("===============================================================\n");
         while(scanf("%d", &salir)!=1){
             getchar();
@@ -91,7 +91,7 @@ int main(){
                                             }
                                             int valido=0;
                                             char correo[100];
-                                            printf("---------------- BUSCAR USUARIO ----------------\n");
+                                            imprimirTitulo("BUSCAR USUARIO");
                                             while(valido==0){
                                                 obtenerInfo("Ingrese el correo: ", correo, 100);
                                                 valido=validarCorreo(correo);
@@ -117,7 +117,7 @@ int main(){
                                             int valido=0;
                                             char correo[100];
                                             char auxPassword[50];
-                                            printf("---------------- MODIFICAR USUARIO ----------------\n");
+                                            imprimirTitulo("MODIFICAR USUARIO");
                                             while(valido==0){
                                                 obtenerInfo("Ingrese el correo: ", correo, 100);
                                                 valido=validarCorreo(correo);
@@ -160,7 +160,7 @@ int main(){
                                             int valido=0;
                                             char correo[100];
                                             char auxPassword[50];
-                                            printf("---------------- ELIMINAR USUARIO ----------------\n");
+                                            imprimirTitulo("ELIMINAR USUARIO");
                                             while(valido==0){
                                                 obtenerInfo("Ingrese el correo: ", correo, 100);
                                                 valido=validarCorreo(correo);
@@ -199,7 +199,7 @@ int main(){
                                                 printf("No hay usuarios registrados\n");
                                                 break;
                                             }
-                                            printf("---------------- MOSTRAR USUARIOS ----------------\n");
+                                            imprimirTitulo("MOSTRAR USUARIOS");
                                             mostrarUsuarios(raizUsuario);
                                             break;
                                         };
@@ -568,10 +568,11 @@ int main(){
                                 }
                             }
                             do{ //codigo para cuando es un usuario
+                                mostrarUsuarioConectado(usuario);
                                 submenu=mostrarMenuPrincipalUsuario();
                                 switch(submenu){
                                     case 1:{ // Modificar Perfil
-                                        printf("---------------- MODIFICAR PERFIL ----------------\n");
+                                        imprimirTitulo("DATOS DEL USUARIO");
                                         printf("Nombre   : %s\n", usuario->nombre);
                                         printf("Pais     : %s\n", usuario->pais);
                                         printf("Username : %s\n", usuario->username);
@@ -590,7 +591,7 @@ int main(){
                                     case 2:{ // Eliminar Perfil
                                         int valido=0;
                                         char auxPassword[50];
-                                        printf("---------------- ELIMINAR PERFIL ----------------\n");
+                                        imprimirTitulo("ELIMINAR PERFIL");
 
                                         //comprobar el password
                                         int cont=0;
@@ -619,7 +620,7 @@ int main(){
                                         int valido=0;
                                         char correo[100];
                                         if(usuario->amigos!=NULL){
-                                            printf("\n-------------------- MIS AMIGOS --------------------\n");
+                                            imprimirTitulo("MIS AMIGOS");
                                             Amigo *actual=usuario->amigos;
                                             int cont=1;
                                             while(actual!=NULL){
@@ -637,7 +638,7 @@ int main(){
                                                 cont++;
                                             }
                                         }
-                                        printf("---------------- BUSCAR USUARIO ----------------\n");
+                                        imprimirTitulo("BUSCAR USUARIO");
                                         while(valido==0){
                                             obtenerInfo("Ingrese el correo: ", correo, 100);
                                             valido=validarCorreo(correo);
@@ -751,7 +752,7 @@ int main(){
                                                         break;
                                                     }
                                                     if(usuario->playlists!=NULL){
-                                                        printf("\n-------------------- MIS PLAYLIST --------------------\n");
+                                                        imprimirTitulo("MIS PLAYLIST");
                                                         Playlist *actual=usuario->playlists;
                                                         int cont=1;
                                                         while(actual!=NULL){
@@ -762,7 +763,7 @@ int main(){
                                                             cont++;
                                                         }
                                                     }
-                                                    printf("-----------------------------------------------------\n");
+                                                    printf("---------------------------------------------------------------\n");
                                                     char nombrePlaylist[100];
                                                     obtenerInfo("Nombre de Playlist: ", nombrePlaylist, 100);
                                                     Playlist *playlist=buscarPlaylist(usuario->playlists, nombrePlaylist);
@@ -791,7 +792,7 @@ int main(){
                                             break;
                                         }
                                         if(usuario->playlists!=NULL){
-                                            printf("\n-------------------- MIS PLAYLIST --------------------\n");
+                                            imprimirTitulo("MIS PLAYLIST");
                                             Playlist *actual=usuario->playlists;
                                             int cont=1;
                                             while(actual!=NULL){
@@ -802,7 +803,7 @@ int main(){
                                                 cont++;
                                             }
                                         }
-                                        printf("-----------------------------------------------------\n");
+                                        printf("---------------------------------------------------------------\n");
                                         char nombrePlaylist[100];
                                         obtenerInfo("Nombre de Playlist: ", nombrePlaylist, 100);
 
@@ -838,7 +839,7 @@ int main(){
                                                 }
                                                 case 5:{ //Historial
                                                     if(usuario->historial!=NULL){
-                                                        printf("\n-------------------- HISTORIAL --------------------\n");
+                                                        imprimirTitulo("HISTORIAL");
                                                         peekHistorial(usuario->historial);
                                                     }else{
                                                         printf("No se registrado un historial\n");

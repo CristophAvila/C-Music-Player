@@ -1,8 +1,16 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+#include "usuarios.h"
+
 //Limpia la pantalla.
 void limpiarPantalla();
+
+//Muestra la informacion del usuario conectado
+void mostrarUsuarioConectado(Usuario *usuario);
+
+//Imprime un titulo centrado
+void imprimirTitulo(char titulo[]);
 
 //Muestra el menu principal.
 int mostrarMenuPrincipal();

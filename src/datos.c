@@ -267,13 +267,13 @@ void cargarDatosInicialesUsuarios(Usuario **raizUsuarios, Artista *raizArtistas)
 
 
 
-    printf("\n=======================================================\n");
+    printf("---------------------------------------------------------------\n");
     printf(" Datos iniciales cargados correctamente.\n");
     printf(" Artistas : 7\n");
     printf(" Discos   : 12\n");
     printf(" Canciones: 29\n");
     printf(" Usuarios : 4\n");
-    printf("=======================================================\n");
+    printf("---------------------------------------------------------------\n");
 }
 
 //Inicializar los anuncios

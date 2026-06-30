@@ -130,7 +130,7 @@ void generarTop5Canciones(Artista *raiz){
     }
     recorrerArtistasTop5(raiz, top);
 
-    printf("\n========== TOP 5 CANCIONES EN SPOTIFY ==========\n");
+    printf("\n================== TOP 5 CANCIONES EN SPOTIFY =================\n");
     for(i=0;i<5;i++){
         if(top[i].cancion!=NULL){
             printf("%d. %s\n", i+1, top[i].cancion->nombre);
@@ -138,7 +138,7 @@ void generarTop5Canciones(Artista *raiz){
             printf("   Reproducciones: %d\n\n", top[i].cancion->reproducciones);
         }
     }
-    printf("================================================\n");
+    printf("===============================================================\n");
 }
 
 //Genera el reporte de artistas preferidos por un usuario.
@@ -167,8 +167,8 @@ void generarArtistasFavoritos(Usuario *usuario){
     }
 
     ordenarFavoritos(lista); //Ordenar de mayor a menor
-
-    printf("\n========= ARTISTAS FAVORITOS =========\n");
+    
+    printf("\n====================== ARTISTAS FAVORITOS =====================\n");
     printf("Usuario: %s\n\n", usuario->username);
 
     Favorito *aux=lista;
@@ -182,7 +182,7 @@ void generarArtistasFavoritos(Usuario *usuario){
         puesto++;
         aux=aux->sig;
     }
-    printf("======================================\n");
+    printf("===============================================================\n");
     liberarFavoritos(lista);
 }
 
@@ -201,14 +201,14 @@ void generarTiempoTotal(Usuario *usuario){
     int minutos=segundos/60;
     segundos%=60;
 
-    printf("\n============= REPORTE =============\n");
+    printf("\n=========================== REPORTE ===========================\n");
     printf("Usuario             : %s\n", usuario->username);
     printf("Canciones escuchadas: %d\n", usuario->cancionesEscuchadas);
-    printf("\n---------- TIEMPO TOTAL ----------\n");
+    printf("\n------------------------- TIEMPO TOTAL ------------------------\n");
     printf("    Horas   : %d\n", horas);
     printf("    Minutos : %d\n", minutos);
     printf("    Segundos: %d\n", segundos);
-    printf("===================================\n");
+    printf("===============================================================\n");
 }
 
 //Genera el reporte de anuncios mostrados a usuarios free.
@@ -224,12 +224,11 @@ void generarReporteAnuncios(Usuario *usuario){
         printf("No recibe anuncios.\n");
         return;
     }
-
-    printf("\n======= REPORTE DE ANUNCIOS =======\n");
+    printf("\n===================== REPORTE DE ANUNCIOS =====================\n");
     printf("Usuario : %s\n", usuario->nombre);
     printf("Anuncios mostrados : %d\n", usuario->anunciosEscuchados);
 
-    printf("====================================\n");
+    printf("===============================================================\n");
 }
 
 

@@ -83,8 +83,8 @@ void mostrarUsuarios(Usuario *raiz){
         return;
     }
     mostrarUsuarios(raiz->izq);
-
-    printf("\n--------------------------------------------\n");
+    
+    printf("\n---------------------------------------------------------------\n");
     printf("Correo   : %s\n", raiz->correo);
     printf("Nombre   : %s\n", raiz->nombre);
     printf("Pais     : %s\n", raiz->pais);
@@ -95,7 +95,7 @@ void mostrarUsuarios(Usuario *raiz){
     }else{
         printf("Plan     : Free\n");
     }
-    printf("\n--------------------------------------------\n");
+    printf("\n---------------------------------------------------------------\n");
 
     mostrarUsuarios(raiz->der);
 }
@@ -315,16 +315,16 @@ void verificarPremium(Usuario *usuario){
         usuario->premium=0; //plan premium expira
         usuario->fechaCompra[0]='\0'; //Elimina la fecha de compra si el plan expira
 
-        printf("\n=====================================\n");
-        printf("  Su suscripcion Premium ha expirado\n");
-        printf("   Ahora pertenece al plan Free\n");
-        printf("=====================================\n");
+        printf("\n===============================================================\n");
+        printf("              Su suscripcion Premium ha expirado\n");
+        printf("                Ahora pertenece al plan Free\n");
+        printf("===============================================================\n");
     }else{
-        printf("\n=====================================\n");
-        printf("       Bienvenido %s\n", usuario->username);
-        printf("           Premium activo.\n");
-        printf("      Dias restantes: %d\n", 30-dias);
-        printf("=====================================\n");
+        printf("\n===============================================================\n");
+        printf("                     Bienvenido %s\n", usuario->username);
+        printf("                    Premium activo.\n");
+        printf("                   Dias restantes: %d\n", 30-dias);
+        printf("===============================================================\n");
     }
 }
 
@@ -345,12 +345,12 @@ void comprarPremium(Usuario *usuario){
     sprintf(usuario->fechaCompra, "%02d/%02d/%04d", fecha->tm_mday, fecha->tm_mon+1, fecha->tm_year+1900); //guardar la fecha de compra del usuario
     usuario->premium=1; //activa el plan premium
 
-    printf("\n=====================================\n");
-    printf("   ¡Compra realizada con exito!\n");
-    printf(" Plan Premium activado por 30 dias.\n");
-    printf(" Fecha de compra: %s\n", usuario->fechaCompra);
-    printf(" Valor de compra: $%.2f\n", usuario->plan.valor);
-    printf("=====================================\n");
+    printf("\n===============================================================\n");
+    printf("                 ¡Compra realizada con exito!\n");
+    printf("               Plan Premium activado por 30 dias.\n");
+    printf("                   Fecha de compra: %s\n", usuario->fechaCompra);
+    printf("                      Valor de compra: $%.2f\n", usuario->plan.valor);
+    printf("===============================================================\n");
 }
 
 //Estructura aux para contar cuantas veces aparece cada cancion en el historial

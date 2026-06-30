@@ -163,11 +163,11 @@ void mostrarCancion(Cancion *cancion){
         return;
     }
 
-    printf("\n============== CANCION ACTUAL ==============\n");
-    printf("Cancion : %s\n", cancion->nombre);
-    printf("Duracion: %d segundos\n", cancion->duracion);
-    printf("Origen  : %s\n", cancion->origen);
-    printf("============================================\n");
+    printf("\n------------------------ CANCION ACTUAL -----------------------\n");
+    printf("    Cancion : %s\n", cancion->nombre);
+    printf("    Duracion: %d segundos\n", cancion->duracion);
+    printf("    Origen  : %s\n", cancion->origen);
+    printf("---------------------------------------------------------------\n");
 }
 
 //Reproducir cancion
@@ -176,10 +176,10 @@ void reproducirCancion(Usuario *usuario, Cancion *cancion){
         return;
     }
 
-    printf("\n*************** REPRODUCIENDO ***************\n");
-    printf("    Cancion : %s\n", cancion->nombre);
-    printf("    Duracion: %d segundos\n", cancion->duracion);
-    printf("*********************************************\n");
+    printf("\n************************ REPRODUCIENDO ************************\n");
+    printf("|    Cancion : %s\n", cancion->nombre);
+    printf("|    Duracion: %d segundos\n", cancion->duracion);
+    printf("***************************************************************\n");
 
     //Actualizar estadisticas
     cancion->reproducciones++;
