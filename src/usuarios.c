@@ -101,7 +101,7 @@ void mostrarUsuarios(Usuario *raiz){
 }
 
 //Modifica los datos de un usuario
-void modificarUsuario(Usuario *usuario, int opcion){ //todavia falta hacer aqui
+void modificarUsuario(Usuario *usuario, int opcion){ 
     
     //Se modifica el dato segun la opcion
     switch(opcion){
@@ -226,7 +226,6 @@ Usuario *eliminarUsuario(Usuario *raiz, char correo[]){
         
         raiz->der = eliminarUsuario(raiz->der, sucesor->correo);
     }
-
     return raiz;
 }
 
