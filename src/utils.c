@@ -93,7 +93,12 @@ int mostrarMenuGestionarDisco(){
 
 //Muestra el menu de playlists.
 int mostrarMenuPlaylists(){
-    printf("\n----------| MENU PLAYLISTS |----------\n");
+    printf("\n\n===============================================================\n");
+    printf("                     ___ _           _ _    _   \n");
+    printf("                    | _ \\ |__ _ _  _| (_)__| |_ \n");
+    printf("    =============== |  _/ / _` | || | | (_-<  _| ===============\n");
+    printf("                    |_| |_\\__,_|\\_, |_|_/__/\\__|\n");
+    printf("                                |__/             \n");
 
     printf(" 1. Crear playlist\n");
     printf(" 2. Agregar cancion\n");
@@ -221,7 +226,11 @@ void obtenerInfo(char mensaje[], char info[], int tamano){
 
 //Valida si es administrador
 int validarAdmin(char adminUsername[], char adminPascode[], char username[100], char password[50]){
-    printf("\n----------| LOGGIN |----------\n");
+    printf("                      _              _      \n");
+    printf("                     | |   ___  __ _(_)_ _  \n");
+    printf("  ================== | |__/ _ \\/ _` | | ' \\ ==================   \n");
+    printf("                     |____\\___/\\__, |_|_||_|\n");
+    printf("                               |___/         \n");
     obtenerInfo("Correo Electronico: ", username, 100);
 
     int validarAdmin=0;
@@ -237,7 +246,12 @@ int validarAdmin(char adminUsername[], char adminPascode[], char username[100], 
 
 //Muestra el menu principal para el usuario.
 int mostrarMenuPrincipalUsuario(){
-    printf("\n----------| SPOTIFY |----------\n");
+    printf("\n\n===============================================================\n");
+    printf("                  ___           _   _  __      \n");
+    printf("                 / __|_ __  ___| |_(_)/ _|_  _ \n");
+    printf("  =============  \\__ \\ '_ \\/ _ \\  _| |  _| || | =============\n");
+    printf("                 |___/ .__/\\___/\\__|_|_|  \\_, |\n");
+    printf("                     |_|                  |__/  \n");
     printf(" 1. Modificar Perfil\n"); //modifico perfil
     printf(" 2. Eliminar Perfil\n"); //eliminar cuenta
     printf(" 3. Buscar Usuario\n"); //para agreagar como amigo
@@ -245,6 +259,7 @@ int mostrarMenuPrincipalUsuario(){
     printf(" 5. Reproducir\n");
     printf(" 6. Reportes\n");
     printf(" 7. Log Out\n");
+    printf("\n\n===============================================================\n");
 
     printf("\n\nSeleccione una opcion: ");
     int i;
@@ -257,7 +272,12 @@ int mostrarMenuPrincipalUsuario(){
 
 //Muestra el menu de reportes
 int mostrarMenuReportes(){
-    printf("\n----------| REPORTES |----------\n");
+    printf("\n\n===============================================================\n");
+    printf("                 ___                   _          \n");
+    printf("                | _ \\___ _ __  ___ _ _| |_ ___ ___\n");
+    printf("   ============ |   / -_) '_ \\/ _ \\ '_|  _/ -_|_-< ============\n");
+    printf("                |_|_\\___| .__/\\___/_|  \\__\\___/__/\n");
+    printf("                         |_|                        \n");
     printf(" 1. Top 5 canciones\n");
     printf(" 2. Artistas favoritos\n");
     printf(" 3. Tiempo total reproducido\n");
