@@ -10,8 +10,8 @@ El sistema permite gestionar usuarios, artistas, discos, canciones, playlists, h
 
 ## Integrantes
 
-- Nombre Integrante 1
-- Nombre Integrante 2
+- Cristopher Avila
+- Andy Chillogalli
 
 ---
 
