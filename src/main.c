@@ -37,9 +37,10 @@ int main(){
 
    int salir; //Variable de opcion para salir del programa
    do{
-        printf("\nBIENBENIDO A SPOTIFY\n");
-        printf(" 1. Log In\n");
-        printf(" 2. Salir\n");
+        logoSpotify(); //Muestra el logo de spotify
+        printf("\n\t1. Log In\n\n");
+        printf("\t2. Salir\n\n");
+        printf("===============================================================\n");
         while(scanf("%d", &salir)!=1){
             getchar();
         }

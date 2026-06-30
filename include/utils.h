@@ -48,4 +48,7 @@ int mostrarMenuPrincipalUsuario();
 
 //Muestra el menu de reportes
 int mostrarMenuReportes();
+
+//Logo de Spotify en ansii art
+void logoSpotify();
 #endif
