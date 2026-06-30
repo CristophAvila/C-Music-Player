@@ -554,6 +554,7 @@ int main(){
                             //cuando entra el usuario y no es premium preguntar si desea comprar
                             verificarPremium(usuario);
                             if(!usuario->premium){
+                                printf("\n===============================================================\n");
                                 printf("\nDesea comprar el plan Premium\n");
                                 printf(" 1. SI\n");
                                 printf(" 2. NO\n");
